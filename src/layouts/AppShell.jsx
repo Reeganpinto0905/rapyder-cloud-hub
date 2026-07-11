@@ -1,0 +1,321 @@
+import { Link, NavLink, useLocation } from 'react-router-dom'
+import { Sparkles, Menu, ChevronLeft, Sun, Moon, LayoutDashboard } from 'lucide-react'
+import { useState } from 'react'
+import Sidebar from './Sidebar'
+import Breadcrumbs from './Breadcrumbs'
+import ThemeCustomizer from '../components/ThemeCustomizer'
+import { useTheme } from '../hooks/useTheme'
+
+function AppShell({ children }) {
+  const [collapsed, setCollapsed] = useState(false)
+  const { theme, toggleTheme } = useTheme()
+  const location = useLocation()
+  const isHome = location.pathname === '/'
+
+  const start = (
+  <Link
+    to="/"
+    className="group flex items-center gap-4 transition-all duration-300"
+  >
+    <div className="relative">
+      <div className="absolute inset-0 rounded-2xl bg-[var(--accent-30)] blur-xl group-hover:bg-[var(--accent-40)] transition-all duration-300" />
+
+      <div className="relative flex h-12 w-12 items-center justify-center rounded-2xl border border-white/10 bg-gradient-to-br from-[var(--accent-500)] via-[var(--accent-400)] to-[var(--accent-300)] shadow-xl shadow-[var(--accent-20)]">
+        <Sparkles className="h-6 w-6 text-white" />
+      </div>
+    </div>
+
+    <div className="leading-tight">
+      <h1 className="text-xl font-bold tracking-tight text-[var(--text)]">
+        Rapyder Cloud Hub
+      </h1>
+
+      <p className="text-xs font-medium uppercase tracking-[0.35em] text-[var(--text-muted)]">
+        Enterprise Cloud Intelligence
+      </p>
+    </div>
+  </Link>
+)
+
+  const end = (
+  <div className="flex items-center gap-4">
+    <div className="hidden xl:flex items-center gap-4 rounded-2xl border border-[var(--border)] bg-[var(--glass)] backdrop-blur-xl px-5 py-3 shadow-lg">
+      <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-[var(--accent-20)] to-[var(--accent-10)]">
+        <Sparkles className="h-5 w-5 text-[var(--accent-400)]" />
+      </div>
+
+      <div>
+        <div className="text-sm font-semibold text-[var(--text)]">
+          Cloud Intelligence
+        </div>
+
+        <div className="text-xs text-[var(--text-muted)]">
+          Live RSS Monitoring
+        </div>
+      </div>
+    </div>
+
+    <button
+      onClick={toggleTheme}
+      className="
+      flex h-12 w-12 items-center justify-center
+      rounded-2xl
+      border border-[var(--border)]
+      bg-[var(--glass)]
+      backdrop-blur-xl
+      transition-all
+      duration-300
+      hover:scale-105
+      hover:border-[var(--accent-40)]
+      hover:bg-[var(--accent-10)]
+      "
+      aria-label="Toggle Theme"
+    >
+      {theme === "dark" ? (
+        <Sun className="h-5 w-5 text-yellow-300" />
+      ) : (
+        <Moon className="h-5 w-5 text-slate-700" />
+      )}
+    </button>
+  </div>
+)
+
+  return (
+  <div className="relative min-h-screen bg-[var(--bg)] text-[var(--text)]">
+
+    {/* Background */}
+
+    <div className="absolute inset-0 -z-20 bg-[radial-gradient(circle_at_top_left,var(--accent-20),transparent_30%),radial-gradient(circle_at_bottom_right,var(--accent-10),transparent_35%),linear-gradient(to_bottom,var(--bg),var(--bg))]" />
+
+    <div className="absolute inset-0 -z-10 opacity-[0.04] bg-[linear-gradient(rgba(255,255,255,.12)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,.12)_1px,transparent_1px)] bg-[size:40px_40px]" />
+
+    {/* HEADER */}
+
+    <header className="sticky top-0 z-50 px-6 pt-5">
+      <div
+        className="
+        mx-auto
+        flex
+        max-w-[1700px]
+        items-center
+        justify-between
+        rounded-[var(--radius)]
+        border
+        border-[var(--border)]
+        bg-[var(--header-bg)]
+        px-7
+        py-4
+        backdrop-blur-2xl
+        shadow-[0_20px_80px_var(--shadow-color)]
+      "
+      >
+        <div className="flex items-center gap-5">
+
+          <button
+            onClick={() => setCollapsed(c => !c)}
+            className="
+            flex
+            h-12
+            w-12
+            items-center
+            justify-center
+            rounded-2xl
+            border
+            border-[var(--border)]
+            bg-[var(--glass)]
+            transition-all
+            duration-300
+            hover:scale-105
+            hover:border-[var(--accent-40)]
+            hover:bg-[var(--accent-10)]
+          "
+          >
+            {collapsed ? (
+              <Menu className="h-5 w-5 text-slate-200" />
+            ) : (
+              <ChevronLeft className="h-5 w-5 text-slate-200" />
+            )}
+          </button>
+
+          {start}
+
+          {!isHome && (
+            <Link
+              to="/"
+              className="
+                ml-2
+                hidden
+                items-center
+                gap-2
+                rounded-2xl
+                border
+                border-[var(--accent-30)]
+                bg-[var(--accent-10)]
+                px-4
+                py-2.5
+                text-sm
+                font-semibold
+                text-[var(--accent-300)]
+                transition-all
+                duration-300
+                hover:-translate-y-0.5
+                hover:border-[var(--accent-40)]
+                hover:bg-[var(--accent-20)]
+                hover:shadow-lg
+                hover:shadow-[var(--accent-20)]
+                sm:flex
+              "
+            >
+              <LayoutDashboard className="h-4 w-4" />
+              Back to Dashboard
+            </Link>
+          )}
+        </div>
+
+        {end}
+      </div>
+    </header>
+
+    {/* BODY */}
+
+    <main className="relative mx-auto flex max-w-[1800px] gap-8 px-6 py-8">
+
+  {/* Left Glow */}
+  <div className="pointer-events-none absolute left-0 top-24 h-80 w-80 rounded-full bg-[var(--accent-10)] blur-[120px]" />
+
+  {/* Right Glow */}
+  <div className="pointer-events-none absolute right-0 bottom-20 h-80 w-80 rounded-full bg-[var(--secondary)]/10 blur-[140px]" />
+
+  {/* Sidebar */}
+
+  <aside
+    className={`
+      sticky
+      top-28
+      self-start
+      transition-all
+      duration-500
+      ease-out
+      ${collapsed ? "w-20" : "w-80"}
+    `}
+  >
+    <div
+      className="
+        overflow-hidden
+        rounded-[var(--radius)]
+        border
+        border-[var(--border)]
+        bg-[var(--sidebar-bg)]
+        backdrop-blur-3xl
+        shadow-[0_30px_80px_var(--shadow-color)]
+        transition-all
+        duration-500
+      "
+    >
+      <Sidebar
+        collapsed={collapsed}
+        onToggle={() => setCollapsed(c => !c)}
+      />
+    </div>
+  </aside>
+
+  {/* Main Content */}
+
+  <section className="relative flex-1">
+
+    {/* Floating Header */}
+
+    <div
+      className="
+        mb-8
+        flex
+        items-center
+        justify-between
+        rounded-[28px]
+        border
+        border-[var(--border)]
+        bg-[var(--glass)]
+        px-8
+        py-6
+        backdrop-blur-3xl
+      "
+    >
+      <div>
+
+        <p className="text-sm uppercase tracking-[0.35em] text-[var(--text-muted)]">
+          Enterprise Dashboard
+        </p>
+
+        <h1 className="mt-2 text-4xl font-bold tracking-tight text-[var(--text)]">
+          Cloud Intelligence Platform
+        </h1>
+
+        <p className="mt-2 max-w-3xl text-[var(--text-secondary)]">
+          Centralized monitoring of AWS, Azure, Google Cloud and Oracle
+          Cloud knowledge streams with enterprise-grade analytics.
+        </p>
+
+      </div>
+
+      <div className="hidden xl:flex items-center gap-4">
+
+        <div className="rounded-2xl border border-[var(--border)] bg-[var(--glass)] px-6 py-4">
+          <p className="text-xs uppercase tracking-[0.25em] text-[var(--text-muted)]">
+            Status
+          </p>
+
+          <p className="mt-1 font-semibold text-emerald-400">
+            ● Live
+          </p>
+        </div>
+
+        <div className="rounded-2xl border border-[var(--border)] bg-[var(--glass)] px-6 py-4">
+          <p className="text-xs uppercase tracking-[0.25em] text-[var(--text-muted)]">
+            Providers
+          </p>
+
+          <p className="mt-1 text-2xl font-bold text-[var(--text)]">
+            4
+          </p>
+        </div>
+
+      </div>
+
+    </div>
+
+    {/* Content */}
+
+    <div
+      className="
+        relative
+        overflow-hidden
+        rounded-[var(--radius)]
+        border
+        border-[var(--border)]
+        bg-[var(--surface)]
+        p-8
+        backdrop-blur-3xl
+        shadow-[0_35px_100px_var(--shadow-color)]
+      "
+    >
+
+      <div className="absolute inset-0 bg-gradient-to-br from-[var(--accent-10)] via-transparent to-[var(--secondary)]/[0.03]" />
+
+      <div className="relative">
+        <Breadcrumbs />
+        {children}
+      </div>
+
+    </div>
+
+  </section>
+
+</main>
+
+  <ThemeCustomizer />
+
+  </div>
+)
+}
+
+export default AppShell

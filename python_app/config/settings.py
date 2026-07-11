@@ -1,0 +1,4 @@
+REFRESH_ON_START = True
+MAX_ARTICLES_PER_STREAM = 200
+CACHE_TTL_SECONDS = 60 * 60 * 6  # 6 hours (not yet enforced)
+
