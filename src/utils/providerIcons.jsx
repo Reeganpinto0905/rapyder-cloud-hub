@@ -1,42 +1,38 @@
-import {
-  SiAmazonwebservices,
-  SiMicrosoftazure,
-  SiGooglecloud,
-  SiOracle,
-} from 'react-icons/si'
+import { FaAws } from 'react-icons/fa'
+import { VscAzure } from 'react-icons/vsc'
+import { SiGooglecloud } from 'react-icons/si'
 
 export function AWSIcon(props) {
-  return (
-    <SiAmazonwebservices
-      {...props}
-      color="#FF9900"
-    />
-  )
+  return <FaAws {...props} color="#FF9900" />
 }
 
 export function AzureIcon(props) {
-  return (
-    <SiMicrosoftazure
-      {...props}
-      color="#0078D4"
-    />
-  )
+  return <VscAzure {...props} color="#0078D4" />
 }
 
 export function GCPIcon(props) {
-  return (
-    <SiGooglecloud
-      {...props}
-      color="#4285F4"
-    />
-  )
+  return <SiGooglecloud {...props} />
 }
 
 export function OCIIcon(props) {
   return (
-    <SiOracle
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
       {...props}
-      color="#F80000"
-    />
+    >
+      <rect
+        x="5"
+        y="8"
+        width="14"
+        height="8"
+        rx="4"
+        stroke="#fff"
+        strokeWidth="1.8"
+        fill="none"
+      />
+      <circle cx="9" cy="12" r="1.6" fill="#fff" />
+    </svg>
   )
 }
