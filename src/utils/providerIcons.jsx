@@ -3,15 +3,15 @@ import { VscAzure } from 'react-icons/vsc'
 import { SiGooglecloud } from 'react-icons/si'
 
 export function AWSIcon(props) {
-  return <FaAws {...props} color="#FF9900" />
+  return <FaAws {...props} color="#ffffff" />
 }
 
 export function AzureIcon(props) {
-  return <VscAzure {...props} color="#0078D4" />
+  return <VscAzure {...props} color="#ffffff" />
 }
 
 export function GCPIcon(props) {
-  return <SiGooglecloud {...props} />
+  return <SiGooglecloud {...props} color="#ffffff" />
 }
 
 export function OCIIcon(props) {
@@ -23,16 +23,14 @@ export function OCIIcon(props) {
       {...props}
     >
       <rect
-        x="5"
+        x="4"
         y="8"
-        width="14"
+        width="16"
         height="8"
         rx="4"
-        stroke="#fff"
-        strokeWidth="1.8"
-        fill="none"
+        stroke="currentColor"
+        strokeWidth="2"
       />
-      <circle cx="9" cy="12" r="1.6" fill="#fff" />
     </svg>
   )
 }
