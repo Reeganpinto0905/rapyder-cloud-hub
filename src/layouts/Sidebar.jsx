@@ -139,11 +139,9 @@ function Sidebar({ collapsed, onToggle }) {
                         <div className="absolute left-0 top-3 bottom-3 w-1 rounded-r-full bg-[var(--accent-400)]" />
                       )}
 
-                      <div
-                        className={`flex h-12 w-12 items-center justify-center rounded-2xl ${p.color}`}
-                      >
-                        <p.Icon className="h-5 w-5" />
-                      </div>
+                      <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-white/10 bg-white/5">
+  <p.Icon className="h-7 w-7" />
+</div>
 
                       <div className="flex-1">
                         <div className="font-semibold text-white">{p.name}</div>
