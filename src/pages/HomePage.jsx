@@ -158,26 +158,38 @@ function HomePage() {
             <div className="grid gap-4 sm:grid-cols-3">
               <motion.div
                 whileHover={{ y: -3 }}
-                className="rounded-[calc(var(--radius)_-_4px)] border border-[var(--border)] bg-[var(--surface-elevated)] p-6 text-[var(--text)] shadow-sm transition-colors hover:border-[var(--border-hover)]"
+                className="card-tactile relative overflow-hidden rounded-[calc(var(--radius)_-_4px)] border border-[var(--border)] bg-[var(--surface)] p-6 text-[var(--text)] hover:border-[var(--border-hover)]"
               >
-                <div className="text-sm uppercase tracking-[0.24em] text-[var(--text-muted)]">Providers</div>
-                <div className="mt-4 text-4xl font-bold">{providers?.length ?? '—'}</div>
+                <div className="absolute inset-x-0 top-0 h-0.5 bg-gradient-to-r from-[var(--primary)] to-transparent opacity-70" />
+                <div className="flex items-center justify-between">
+                  <div className="text-xs font-semibold uppercase tracking-[0.22em] text-[var(--text-muted)]">Providers</div>
+                  <span className="h-2 w-2 rounded-full bg-[var(--primary)]" />
+                </div>
+                <div className="mt-3 text-4xl font-bold tracking-tight">{providers?.length ?? '—'}</div>
               </motion.div>
               <motion.div
                 whileHover={{ y: -3 }}
-                className="rounded-[calc(var(--radius)_-_4px)] border border-[var(--border)] bg-[var(--surface-elevated)] p-6 text-[var(--text)] shadow-sm transition-colors hover:border-[var(--border-hover)]"
+                className="card-tactile relative overflow-hidden rounded-[calc(var(--radius)_-_4px)] border border-[var(--border)] bg-[var(--surface)] p-6 text-[var(--text)] hover:border-[var(--border-hover)]"
               >
-                <div className="text-sm uppercase tracking-[0.24em] text-[var(--text-muted)]">Streams</div>
-                <div className="mt-4 text-4xl font-bold">
+                <div className="absolute inset-x-0 top-0 h-0.5 bg-gradient-to-r from-[var(--secondary)] to-transparent opacity-70" />
+                <div className="flex items-center justify-between">
+                  <div className="text-xs font-semibold uppercase tracking-[0.22em] text-[var(--text-muted)]">Topics</div>
+                  <span className="h-2 w-2 rounded-full bg-[var(--secondary)]" />
+                </div>
+                <div className="mt-3 text-4xl font-bold tracking-tight">
                   {providers?.reduce((sum, pv) => sum + pv.streams.length, 0) ?? '—'}
                 </div>
               </motion.div>
               <motion.div
                 whileHover={{ y: -3 }}
-                className="rounded-[calc(var(--radius)_-_4px)] border border-[var(--border)] bg-[var(--surface-elevated)] p-6 text-[var(--text)] shadow-sm transition-colors hover:border-[var(--border-hover)]"
+                className="card-tactile relative overflow-hidden rounded-[calc(var(--radius)_-_4px)] border border-[var(--border)] bg-[var(--surface)] p-6 text-[var(--text)] hover:border-[var(--border-hover)]"
               >
-                <div className="text-sm uppercase tracking-[0.24em] text-[var(--text-muted)]">Top stories</div>
-                <div className="mt-4 text-4xl font-bold">{featuredArticles?.length ?? '—'}</div>
+                <div className="absolute inset-x-0 top-0 h-0.5 bg-gradient-to-r from-[var(--success)] to-transparent opacity-70" />
+                <div className="flex items-center justify-between">
+                  <div className="text-xs font-semibold uppercase tracking-[0.22em] text-[var(--text-muted)]">Top stories</div>
+                  <span className="h-2 w-2 rounded-full bg-[var(--success)]" />
+                </div>
+                <div className="mt-3 text-4xl font-bold tracking-tight">{featuredArticles?.length ?? '—'}</div>
               </motion.div>
             </div>
 
@@ -275,6 +287,7 @@ function HomePage() {
                   key={stream.id}
                   to={`/technology/${encodeURIComponent(stream.id)}`}
                   className={`
+                    card-tactile
                     group
                     relative
                     flex
@@ -287,11 +300,9 @@ function HomePage() {
                     transition-all
                     duration-300
                     hover:-translate-y-1
-                    hover:shadow-lg
-                    hover:shadow-[var(--shadow-color)]
                     ${isAll
                       ? 'border-[var(--accent-30)] bg-[var(--accent-10)] hover:border-[var(--accent-40)] hover:bg-[var(--accent-15)]'
-                      : 'border-[var(--border)] bg-[var(--glass)] hover:border-[var(--border-hover)] hover:bg-[var(--hover-bg)]'
+                      : 'border-[var(--border)] bg-[var(--surface)] hover:border-[var(--border-hover)] hover:bg-[var(--hover-bg)]'
                     }
                   `}
                 >

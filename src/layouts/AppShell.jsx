@@ -93,7 +93,8 @@ function AppShell({ children }) {
     <div className="animate-float-orb pointer-events-none fixed -top-24 left-[10%] -z-20 h-[440px] w-[440px] rounded-full bg-[var(--accent-20)] blur-[145px]" />
     <div className="animate-float-orb-reverse pointer-events-none fixed bottom-8 right-[6%] -z-20 h-[460px] w-[460px] rounded-full bg-[color-mix(in_srgb,var(--secondary)_20%,transparent)] blur-[155px]" />
 
-    <div className="pointer-events-none fixed inset-0 -z-10 opacity-[0.04] bg-[linear-gradient(rgba(255,255,255,.12)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,.12)_1px,transparent_1px)] bg-[size:40px_40px]" />
+    <div className="bg-dot-matrix pointer-events-none fixed inset-0 -z-10 opacity-45" />
+    <div className="bg-noise-overlay pointer-events-none fixed inset-0 -z-10" />
 
     {/* HEADER */}
 

@@ -354,9 +354,34 @@ a {
   animation: shimmerSweep 1.8s ease-in-out infinite;
 }
 
-/* Subtle top specular rim light for realistic glass surfaces */
+/* Subtle top specular rim light & layered contact shadow for realistic glass/ceramic surfaces */
 .glass-specular {
   box-shadow:
-    inset 0 1px 0 0 rgba(255, 255, 255, 0.12),
-    0 24px 60px var(--shadow-color);
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.7),
+    0 1px 3px rgba(15, 23, 42, 0.04),
+    0 18px 44px -10px var(--shadow-color);
+}
+
+.card-tactile {
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.75),
+    0 1px 2px rgba(15, 23, 42, 0.05),
+    0 8px 24px -6px var(--shadow-color);
+  transition: box-shadow 0.3s ease, transform 0.3s ease, border-color 0.3s ease;
+}
+.card-tactile:hover {
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.85),
+    0 4px 10px rgba(15, 23, 42, 0.06),
+    0 20px 44px -10px var(--shadow-color);
+}
+
+/* Subtle architectural dot-matrix & micro-noise texture */
+.bg-dot-matrix {
+  background-image: radial-gradient(color-mix(in srgb, var(--text) 12%, transparent) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+.bg-noise-overlay {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
 }

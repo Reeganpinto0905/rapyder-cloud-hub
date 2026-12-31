@@ -124,6 +124,7 @@ function ArticleGrid({ articles }) {
             transition={{ duration: 0.42, delay: Math.min(index * 0.045, 0.36), ease: [0.22, 1, 0.36, 1] }}
             whileHover={{ y: -6 }}
             className={`
+              card-tactile
               group
               relative
               flex
@@ -136,7 +137,6 @@ function ArticleGrid({ articles }) {
               bg-gradient-to-br
               ${theme.gradient}
               bg-[var(--surface)]
-              glass-specular
               backdrop-blur-xl
               transition-colors
               duration-300
