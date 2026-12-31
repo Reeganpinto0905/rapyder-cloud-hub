@@ -2,7 +2,6 @@ import { useMemo, useState } from 'react'
 import { motion } from 'framer-motion'
 import { Button } from 'primereact/button'
 import { InputText } from 'primereact/inputtext'
-import { Card } from 'primereact/card'
 import { RefreshCw, Search, Globe2, Cpu, Cloud, ShieldCheck, Database, ArrowRight, X, Bookmark } from 'lucide-react'
 import { fetchProviders, fetchArticles, refreshFeeds, searchArticles } from '../lib/api'
 import { useAsync } from '../hooks/useAsync'
@@ -80,258 +79,148 @@ function HomePage() {
 
   return (
     <div className="space-y-8">
-      <div className="grid gap-6 lg:grid-cols-[1.7fr_1fr]">
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-        >
-        <Card className="glass-specular h-full rounded-[var(--radius)] bg-[var(--surface)]/95 border border-[var(--border)] p-8">
-          <div className="flex flex-col gap-7">
-            <div className="max-w-2xl">
-              <div className="inline-flex w-fit items-center rounded-full border border-[var(--accent-30)] bg-[var(--accent-10)] px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.32em] text-[var(--accent-300)]">
-                Daily Cloud Digest
-              </div>
-              <h1 className="mt-6 max-w-4xl bg-gradient-to-r from-[var(--text)] via-[var(--primary)] to-[var(--secondary)] bg-clip-text text-5xl font-bold leading-tight tracking-tight text-transparent">
-                Stay ahead of every cloud update
-              </h1>
-              <p className="mt-6 max-w-3xl text-lg leading-8 text-[var(--text-secondary)]">
-                Discover practical engineering guides, architecture patterns, and product
-                releases from trusted cloud teams — all in one place.
-              </p>
-              <div className="mt-8 flex flex-wrap gap-3">
-                <div className="inline-flex items-center gap-2 rounded-full border border-[color-mix(in_srgb,var(--success)_25%,transparent)] bg-[color-mix(in_srgb,var(--success)_12%,transparent)] px-4 py-2 text-sm font-medium text-[var(--success)]">
-                  <span className="relative flex h-2 w-2">
-                    <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[var(--success)] opacity-75" />
-                    <span className="relative inline-flex h-2 w-2 rounded-full bg-[var(--success)]" />
-                  </span>
-                  Freshly Curated
-                </div>
-
-                <div className="rounded-full border border-[var(--accent-30)] bg-[var(--accent-10)] px-4 py-2 text-sm font-medium text-[var(--accent-300)]">
-                  AWS • Azure • GCP • OCI
-                </div>
-
-                <Link
-                  to="/bookmarks"
-                  className="inline-flex items-center gap-1.5 rounded-full border border-[color-mix(in_srgb,var(--secondary)_25%,transparent)] bg-[color-mix(in_srgb,var(--secondary)_12%,transparent)] px-4 py-2 text-sm font-medium text-[var(--secondary)] transition-all hover:brightness-110"
-                >
-                  <Bookmark className="h-3.5 w-3.5" />
-                  Saved Stories
-                </Link>
-              </div>
-            </div>
-
-            <div className="grid gap-4 sm:grid-cols-[1.5fr_auto]">
-              <div className="relative w-full">
-                <Search className="pointer-events-none absolute left-5 top-1/2 h-5 w-5 -translate-y-1/2 text-[var(--text-muted)]" />
-                <InputText
-                  value={query}
-                  onChange={(e) => {
-                    const val = e.target.value
-                    setQuery(val)
-                    if (!val.trim()) setSearchResults(null)
-                  }}
-                  onKeyDown={(e) => e.key === 'Enter' && handleSearch()}
-                  placeholder="Search topics, services, or clouds (e.g. Kubernetes, Bedrock, IAM)..."
-                  className="w-full rounded-full border border-[var(--border)] bg-[var(--surface-elevated)] px-5 py-4 pl-14 pr-12 text-sm text-[var(--text)] placeholder:text-[var(--text-muted)] transition-all duration-200"
-                />
-                {searchResults && (
-                  <button
-                    type="button"
-                    aria-label="Clear search"
-                    onClick={() => {
-                      setQuery('')
-                      setSearchResults(null)
-                    }}
-                    className="absolute right-4 top-1/2 -translate-y-1/2 rounded-full p-1 text-[var(--text-muted)] hover:bg-[var(--glass)] hover:text-[var(--text)]"
-                  >
-                    <X className="h-4 w-4" />
-                  </button>
-                )}
-              </div>
-              <Button
-                label="Search"
-                icon={<Search className="h-4 w-4" />}
-                onClick={handleSearch}
-                loading={isSearching}
-                className="h-14 rounded-full bg-[var(--primary)] px-6 text-base font-semibold text-white transition-transform duration-200 hover:scale-[1.02] hover:bg-[var(--primary-hover)]"
-              />
-            </div>
-
-            <div className="grid gap-4 sm:grid-cols-3">
-              <motion.div
-                whileHover={{ y: -3 }}
-                className="card-tactile relative overflow-hidden rounded-[calc(var(--radius)_-_4px)] border border-[var(--border)] bg-[var(--surface)] p-6 text-[var(--text)] hover:border-[var(--border-hover)]"
-              >
-                <div className="absolute inset-x-0 top-0 h-0.5 bg-gradient-to-r from-[var(--primary)] to-transparent opacity-70" />
-                <div className="flex items-center justify-between">
-                  <div className="text-xs font-semibold uppercase tracking-[0.22em] text-[var(--text-muted)]">Providers</div>
-                  <span className="h-2 w-2 rounded-full bg-[var(--primary)]" />
-                </div>
-                <div className="mt-3 text-4xl font-bold tracking-tight">{providers?.length ?? '—'}</div>
-              </motion.div>
-              <motion.div
-                whileHover={{ y: -3 }}
-                className="card-tactile relative overflow-hidden rounded-[calc(var(--radius)_-_4px)] border border-[var(--border)] bg-[var(--surface)] p-6 text-[var(--text)] hover:border-[var(--border-hover)]"
-              >
-                <div className="absolute inset-x-0 top-0 h-0.5 bg-gradient-to-r from-[var(--secondary)] to-transparent opacity-70" />
-                <div className="flex items-center justify-between">
-                  <div className="text-xs font-semibold uppercase tracking-[0.22em] text-[var(--text-muted)]">Topics</div>
-                  <span className="h-2 w-2 rounded-full bg-[var(--secondary)]" />
-                </div>
-                <div className="mt-3 text-4xl font-bold tracking-tight">
-                  {providers?.reduce((sum, pv) => sum + pv.streams.length, 0) ?? '—'}
-                </div>
-              </motion.div>
-              <motion.div
-                whileHover={{ y: -3 }}
-                className="card-tactile relative overflow-hidden rounded-[calc(var(--radius)_-_4px)] border border-[var(--border)] bg-[var(--surface)] p-6 text-[var(--text)] hover:border-[var(--border-hover)]"
-              >
-                <div className="absolute inset-x-0 top-0 h-0.5 bg-gradient-to-r from-[var(--success)] to-transparent opacity-70" />
-                <div className="flex items-center justify-between">
-                  <div className="text-xs font-semibold uppercase tracking-[0.22em] text-[var(--text-muted)]">Top stories</div>
-                  <span className="h-2 w-2 rounded-full bg-[var(--success)]" />
-                </div>
-                <div className="mt-3 text-4xl font-bold tracking-tight">{featuredArticles?.length ?? '—'}</div>
-              </motion.div>
-            </div>
-
-            <div className="flex flex-wrap gap-2">
-              {providersSummary.map((item) => (
-                <span
-                  key={item.label}
-                  className="inline-flex items-center rounded-full border border-[var(--border)] bg-[var(--surface-elevated)] px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--text)]"
-                >
-                  {item.value > 0 ? `${item.label}: ${item.value}` : item.label}
-                </span>
-              ))}
-            </div>
-          </div>
-        </Card>
-        </motion.div>
-
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.45, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
-        >
-        <Card className="glass-specular relative h-full overflow-hidden rounded-[var(--radius)] border border-[var(--border)] bg-[var(--surface)] p-10">
-          <div className="space-y-6">
-            <div className="absolute -top-24 -right-20 h-72 w-72 rounded-full bg-[var(--accent-20)] blur-[120px]" />
-            <div className="absolute -bottom-24 -left-20 h-72 w-72 rounded-full bg-[color-mix(in_srgb,var(--secondary)_10%,transparent)] blur-[120px]" />
-            <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,.03)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,.03)_1px,transparent_1px)] bg-[size:32px_32px] opacity-20" />
-
-            <div className="relative flex flex-col gap-8">
-              <div className="text-sm uppercase tracking-[0.24em] text-[var(--text-muted)]">Feed Controls</div>
-              <div className="flex items-center justify-between gap-4">
-                <div>
-                  <div className="text-2xl font-semibold text-[var(--text)]">Sync latest stories</div>
-                  <div className="text-[var(--text-secondary)]">Check for newly published cloud posts and updates.</div>
-                </div>
-                <Button
-                  label="Sync"
-                  icon={<RefreshCw className="h-4 w-4" />}
-                  onClick={handleRefresh}
-                  loading={isSearching}
-                  className="
-                    h-[54px]
-                    rounded-2xl
-                    bg-gradient-to-r
-                    from-[var(--primary)]
-                    to-[var(--accent)]
-                    px-6
-                    font-semibold
-                    text-white
-                    shadow-lg
-                    shadow-[var(--shadow-color)]
-                    transition-all
-                    duration-300
-                    hover:scale-[1.03]
-                    hover:brightness-110
-                  "
-                />
-              </div>
-            </div>
-            <div className="relative rounded-[calc(var(--radius)_-_4px)] bg-[var(--surface-elevated)] p-6 text-[var(--text-secondary)] shadow-sm">
-              Tip: Pick a topic below to filter across all four clouds, or search above to jump straight to any service.
-            </div>
-          </div>
-        </Card>
-        </motion.div>
-      </div>
-
-      <section className="space-y-6">
-        <div className="flex items-center justify-between">
-          <div className="flex items-center gap-4">
-            <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-[var(--primary)] to-[var(--accent)] shadow-lg shadow-[var(--shadow-color)]">
-              <i className="pi pi-sitemap text-white text-xl"></i>
-            </div>
-
-            <div>
-              <h2 className="text-2xl font-bold text-[var(--text)]">Browse by Topic</h2>
-              <p className="text-[var(--text-secondary)]">Jump into what matters most to your team right now.</p>
-            </div>
+      {/* Compact Editorial Header + Search Bar */}
+      <motion.div
+        initial={{ opacity: 0, y: 10 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+        className="flex flex-col gap-6 border-b border-[var(--border)] pb-7"
+      >
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <div className="max-w-2xl">
+            <h1 className="text-3xl font-bold tracking-tight text-[var(--text)] sm:text-4xl">
+              Stay ahead of every cloud update
+            </h1>
+            <p className="mt-2 text-base text-[var(--text-secondary)]">
+              Practical engineering guides, releases, and security updates from AWS, Azure, Google Cloud, and Oracle Cloud.
+            </p>
           </div>
 
-          <div className="rounded-2xl border border-[var(--border)] bg-[var(--glass)] px-5 py-3">
-            <div className="text-xs uppercase tracking-[0.25em] text-[var(--text-muted)]">Streams</div>
-            <div className="text-2xl font-bold text-[var(--text)]">{technologyStreams.length}</div>
+          <div className="flex items-center gap-2.5">
+            <Button
+              label="Sync feeds"
+              icon={<RefreshCw className="h-4 w-4" />}
+              onClick={handleRefresh}
+              loading={isSearching}
+              className="h-11 rounded-xl bg-[var(--primary)] px-4 text-sm font-semibold text-white transition hover:bg-[var(--primary-hover)]"
+            />
           </div>
         </div>
 
-        <div className="rounded-[calc(var(--radius)_+_2px)] border border-[var(--border)] bg-[var(--glass)] backdrop-blur-3xl p-6 shadow-[0_20px_70px_var(--shadow-color)]">
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
-            {technologyStreams.map((stream) => {
-              const StreamIcon = STREAM_ICONS[stream.label] || STREAM_ICONS[stream.id] || Globe2
-              const isAll = stream.id === 'all'
-
-              return (
-                <Link
-                  key={stream.id}
-                  to={`/technology/${encodeURIComponent(stream.id)}`}
-                  className={`
-                    card-tactile
-                    group
-                    relative
-                    flex
-                    flex-col
-                    gap-4
-                    rounded-2xl
-                    border
-                    px-5
-                    py-5
-                    transition-all
-                    duration-300
-                    hover:-translate-y-1
-                    ${isAll
-                      ? 'border-[var(--accent-30)] bg-[var(--accent-10)] hover:border-[var(--accent-40)] hover:bg-[var(--accent-15)]'
-                      : 'border-[var(--border)] bg-[var(--surface)] hover:border-[var(--border-hover)] hover:bg-[var(--hover-bg)]'
-                    }
-                  `}
+        <div className="grid gap-4 lg:grid-cols-[1fr_auto] lg:items-center">
+          <div className="flex flex-col gap-3 sm:flex-row">
+            <div className="relative flex-1">
+              <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--text-muted)]" />
+              <InputText
+                value={query}
+                onChange={(e) => {
+                  const val = e.target.value
+                  setQuery(val)
+                  if (!val.trim()) setSearchResults(null)
+                }}
+                onKeyDown={(e) => e.key === 'Enter' && handleSearch()}
+                placeholder="Search topics, services, or clouds (e.g. Kubernetes, Bedrock, IAM)..."
+                className="w-full rounded-xl border border-[var(--border)] bg-[var(--surface-elevated)] py-3 pl-11 pr-10 text-sm text-[var(--text)] placeholder:text-[var(--text-muted)]"
+              />
+              {searchResults && (
+                <button
+                  type="button"
+                  aria-label="Clear search"
+                  onClick={() => {
+                    setQuery('')
+                    setSearchResults(null)
+                  }}
+                  className="absolute right-3 top-1/2 -translate-y-1/2 rounded-full p-1 text-[var(--text-muted)] hover:bg-[var(--glass)] hover:text-[var(--text)]"
                 >
-                  <div className="flex items-center justify-between">
-                    <div
-                      className={`
-                        flex h-11 w-11 items-center justify-center rounded-xl
-                        transition-colors duration-300
-                        group-hover:bg-[var(--accent-20)] group-hover:text-[var(--accent-300)]
-                        ${isAll ? 'bg-[var(--accent-20)] text-[var(--accent-300)]' : 'bg-[var(--glass)] text-[var(--text-secondary)]'}
-                      `}
-                    >
-                      <StreamIcon className="h-5 w-5" />
-                    </div>
-                    <ArrowRight className="h-4 w-4 text-[var(--text-muted)] transition-all duration-300 group-hover:translate-x-1 group-hover:text-[var(--accent-300)]" />
-                  </div>
-
-                  <div>
-                    <div className="font-semibold text-[var(--text)]">{stream.label}</div>
-                    <div className="mt-1 text-xs text-[var(--text-muted)]">Explore articles</div>
-                  </div>
-                </Link>
-              )
-            })}
+                  <X className="h-4 w-4" />
+                </button>
+              )}
+            </div>
+            <Button
+              label="Search"
+              icon={<Search className="h-4 w-4" />}
+              onClick={handleSearch}
+              loading={isSearching}
+              className="h-11 rounded-xl bg-[var(--primary)] px-5 text-sm font-semibold text-white hover:bg-[var(--primary-hover)]"
+            />
           </div>
+
+          <div className="flex flex-wrap items-center gap-3 text-sm">
+            <div className="rounded-xl border border-[var(--border)] bg-[var(--surface-elevated)] px-3.5 py-2">
+              <span className="text-[var(--text-muted)]">Providers </span>
+              <span className="font-bold text-[var(--text)]">{providers?.length ?? '—'}</span>
+            </div>
+            <div className="rounded-xl border border-[var(--border)] bg-[var(--surface-elevated)] px-3.5 py-2">
+              <span className="text-[var(--text-muted)]">Topics </span>
+              <span className="font-bold text-[var(--text)]">
+                {providers?.reduce((sum, pv) => sum + pv.streams.length, 0) ?? '—'}
+              </span>
+            </div>
+            <div className="rounded-xl border border-[var(--border)] bg-[var(--surface-elevated)] px-3.5 py-2">
+              <span className="text-[var(--text-muted)]">Stories </span>
+              <span className="font-bold text-[var(--text)]">{featuredArticles?.length ?? '—'}</span>
+            </div>
+          </div>
+        </div>
+      </motion.div>
+
+      <section className="space-y-4">
+        <div className="flex items-center justify-between">
+          <div>
+            <h2 className="text-lg font-bold tracking-tight text-[var(--text)]">Browse by Topic</h2>
+            <p className="text-sm text-[var(--text-secondary)]">Filter stories across all four cloud providers.</p>
+          </div>
+          <span className="rounded-lg border border-[var(--border)] bg-[var(--surface-elevated)] px-3 py-1 text-xs font-semibold text-[var(--text-muted)]">
+            {technologyStreams.length} topics
+          </span>
+        </div>
+
+        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6">
+          {technologyStreams.map((stream) => {
+            const StreamIcon = STREAM_ICONS[stream.label] || STREAM_ICONS[stream.id] || Globe2
+            const isAll = stream.id === 'all'
+
+            return (
+              <Link
+                key={stream.id}
+                to={`/technology/${encodeURIComponent(stream.id)}`}
+                className={`
+                  card-tactile
+                  group
+                  flex
+                  items-center
+                  justify-between
+                  gap-3
+                  rounded-xl
+                  border
+                  px-4
+                  py-3.5
+                  transition-all
+                  duration-200
+                  hover:-translate-y-0.5
+                  ${isAll
+                    ? 'border-[var(--accent-30)] bg-[var(--accent-10)] hover:border-[var(--accent-40)]'
+                    : 'border-[var(--border)] bg-[var(--surface)] hover:border-[var(--border-hover)] hover:bg-[var(--hover-bg)]'
+                  }
+                `}
+              >
+                <div className="flex items-center gap-3 min-w-0">
+                  <div
+                    className={`
+                      flex h-9 w-9 shrink-0 items-center justify-center rounded-lg
+                      transition-colors duration-200
+                      group-hover:bg-[var(--accent-20)] group-hover:text-[var(--primary)]
+                      ${isAll ? 'bg-[var(--accent-20)] text-[var(--primary)]' : 'bg-[var(--surface-elevated)] text-[var(--text-secondary)]'}
+                    `}
+                  >
+                    <StreamIcon className="h-4 w-4" />
+                  </div>
+                  <div className="truncate text-sm font-semibold text-[var(--text)]">{stream.label}</div>
+                </div>
+                <ArrowRight className="h-3.5 w-3.5 shrink-0 text-[var(--text-muted)] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:text-[var(--primary)]" />
+              </Link>
+            )
+          })}
         </div>
       </section>
 

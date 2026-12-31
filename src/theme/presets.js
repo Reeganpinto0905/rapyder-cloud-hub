@@ -17,13 +17,13 @@ export const THEME_PRESETS = [
   },
   {
     key: 'light-enterprise',
-    name: 'Light Enterprise',
-    description: 'Crisp white, slate & royal blue',
+    name: 'Editorial Light',
+    description: 'Warm alabaster, charcoal ink & deep cobalt',
     seed: {
-      bg: '#f4f7fb', surface: '#ffffff', text: '#0f172a',
-      primary: '#2563eb', secondary: '#0284c7', accent: '#2563eb',
-      success: '#059669', warning: '#d97706', danger: '#dc2626', info: '#0284c7',
-      radius: 20, glass: 0.45, blur: 18, shadowIntensity: 0.18,
+      bg: '#f7f6f2', surface: '#ffffff', text: '#161615',
+      primary: '#1e40af', secondary: '#0f766e', accent: '#1e40af',
+      success: '#15803d', warning: '#b45309', danger: '#b91c1c', info: '#0369a1',
+      radius: 14, glass: 0.25, blur: 14, shadowIntensity: 0.12,
     },
   },
   {

@@ -2,7 +2,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useState } 
 import { generateThemeVars, applyThemeVars, DEFAULT_SEED } from './themeEngine'
 import { THEME_PRESETS, getPresetByKey } from './presets'
 
-const STORAGE_KEY = 'rapyder-theme-engine-v2'
+const STORAGE_KEY = 'rapyder-theme-engine-v3'
 const ThemeEngineContext = createContext(null)
 
 function loadStoredTheme() {

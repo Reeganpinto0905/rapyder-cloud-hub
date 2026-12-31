@@ -1,6 +1,6 @@
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import { motion } from 'framer-motion'
-import { Sparkles, Menu, ChevronLeft, Sun, Moon, LayoutDashboard } from 'lucide-react'
+import { Menu, ChevronLeft, Sun, Moon, LayoutDashboard, Bookmark, Layers } from 'lucide-react'
 import { useState } from 'react'
 import Sidebar from './Sidebar'
 import Breadcrumbs from './Breadcrumbs'
@@ -18,22 +18,18 @@ function AppShell({ children }) {
   const start = (
   <Link
     to="/"
-    className="group flex items-center gap-4 transition-all duration-300"
+    className="group flex items-center gap-3.5 transition-all duration-200"
   >
-    <div className="relative">
-      <div className="absolute inset-0 rounded-2xl bg-[var(--accent-30)] blur-xl group-hover:bg-[var(--accent-40)] transition-all duration-300" />
-
-      <div className="relative flex h-12 w-12 items-center justify-center rounded-2xl border border-white/10 bg-gradient-to-br from-[var(--accent-500)] via-[var(--accent-400)] to-[var(--accent-300)] shadow-xl shadow-[var(--accent-20)]">
-        <Sparkles className="h-6 w-6 text-white" />
-      </div>
+    <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--primary)] text-white shadow-sm transition-transform duration-200 group-hover:scale-105">
+      <Layers className="h-5 w-5" />
     </div>
 
     <div className="leading-tight">
-      <h1 className="text-xl font-bold tracking-tight text-[var(--text)]">
+      <h1 className="text-lg font-bold tracking-tight text-[var(--text)]">
         Rapyder Cloud Hub
       </h1>
 
-      <p className="text-xs font-medium uppercase tracking-[0.35em] text-[var(--text-muted)]">
+      <p className="text-[11px] font-medium tracking-wide text-[var(--text-muted)]">
         Multi-Cloud Reading Hub
       </p>
     </div>
@@ -41,44 +37,48 @@ function AppShell({ children }) {
 )
 
   const end = (
-  <div className="flex items-center gap-4">
-    <div className="hidden xl:flex items-center gap-4 rounded-2xl border border-[var(--border)] bg-[var(--glass)] backdrop-blur-xl px-5 py-3 shadow-lg">
-      <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-[var(--accent-20)] to-[var(--accent-10)]">
-        <Sparkles className="h-5 w-5 text-[var(--accent-400)]" />
-      </div>
+  <div className="flex items-center gap-3">
+    <NavLink
+      to="/bookmarks"
+      className={({ isActive }) =>
+        `hidden sm:inline-flex items-center gap-2 rounded-xl border px-3.5 py-2 text-sm font-medium transition ${
+          isActive
+            ? 'border-[var(--primary)] bg-[var(--accent-10)] text-[var(--primary)]'
+            : 'border-[var(--border)] bg-[var(--surface)] text-[var(--text-secondary)] hover:border-[var(--border-hover)] hover:text-[var(--text)]'
+        }`
+      }
+    >
+      <Bookmark className="h-4 w-4" />
+      Bookmarks
+    </NavLink>
 
-      <div>
-        <div className="text-sm font-semibold text-[var(--text)]">
-          Live Feed
-        </div>
-
-        <div className="text-xs text-[var(--text-muted)]">
-          4 Clouds Tracked
-        </div>
-      </div>
+    <div className="hidden md:flex items-center gap-2 rounded-xl border border-[var(--border)] bg-[var(--surface)] px-3.5 py-2 text-xs font-medium text-[var(--text-secondary)]">
+      <span className="relative flex h-2 w-2">
+        <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-500 opacity-75" />
+        <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
+      </span>
+      4 Clouds Live
     </div>
 
     <button
       onClick={toggleTheme}
       className="
-      flex h-12 w-12 items-center justify-center
-      rounded-2xl
+      flex h-10 w-10 items-center justify-center
+      rounded-xl
       border border-[var(--border)]
-      bg-[var(--glass)]
-      backdrop-blur-xl
+      bg-[var(--surface)]
       transition-all
-      duration-300
-      hover:scale-105
-      hover:border-[var(--accent-40)]
-      hover:bg-[var(--accent-10)]
+      duration-200
+      hover:border-[var(--border-hover)]
+      hover:bg-[var(--hover-bg)]
       "
       aria-label="Toggle Light/Dark Theme"
       title={isLight ? 'Switch to Dark Mode' : 'Switch to Light Mode'}
     >
       {!isLight ? (
-        <Sun className="h-5 w-5 text-yellow-300" />
+        <Sun className="h-4 w-4 text-amber-400" />
       ) : (
-        <Moon className="h-5 w-5 text-slate-700" />
+        <Moon className="h-4 w-4 text-[var(--text-secondary)]" />
       )}
     </button>
   </div>
@@ -231,94 +231,23 @@ function AppShell({ children }) {
 
   {/* Main Content */}
 
-  <section className="relative flex-1">
-
-    {/* Floating Header */}
-
-    <motion.div
-      initial={{ opacity: 0, y: 14 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-      className="
-        glass-specular
-        mb-8
-        flex
-        items-center
-        justify-between
-        rounded-[28px]
-        border
-        border-[var(--border)]
-        bg-[var(--glass)]
-        px-8
-        py-6
-        backdrop-blur-3xl
-      "
-    >
-      <div>
-
-        <p className="text-sm uppercase tracking-[0.35em] text-[var(--text-muted)]">
-          Your Cloud Briefing
-        </p>
-
-        <h1 className="mt-2 bg-gradient-to-r from-[var(--text)] via-[var(--primary)] to-[var(--secondary)] bg-clip-text text-4xl font-bold tracking-tight text-transparent">
-          Everything happening across your clouds
-        </h1>
-
-        <p className="mt-2 max-w-3xl text-[var(--text-secondary)]">
-          Follow engineering blogs, product launches, and security updates from
-          AWS, Azure, Google Cloud, and Oracle Cloud in one calm workspace.
-        </p>
-
-      </div>
-
-      <div className="hidden xl:flex items-center gap-4">
-
-        <div className="rounded-2xl border border-[var(--border)] bg-[var(--glass)] px-6 py-4">
-          <p className="text-xs uppercase tracking-[0.25em] text-[var(--text-muted)]">
-            Status
-          </p>
-
-          <p className="mt-1 flex items-center gap-2 font-semibold text-emerald-400">
-            <span className="relative flex h-2.5 w-2.5">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
-              <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-emerald-400" />
-            </span>
-            Live
-          </p>
-        </div>
-
-        <div className="rounded-2xl border border-[var(--border)] bg-[var(--glass)] px-6 py-4">
-          <p className="text-xs uppercase tracking-[0.25em] text-[var(--text-muted)]">
-            Providers
-          </p>
-
-          <p className="mt-1 text-2xl font-bold text-[var(--text)]">
-            4
-          </p>
-        </div>
-
-      </div>
-
-    </motion.div>
+  <section className="relative min-w-0 flex-1">
 
     {/* Content */}
 
     <div
       className="
+        card-tactile
         relative
         overflow-hidden
         rounded-[var(--radius)]
         border
         border-[var(--border)]
         bg-[var(--surface)]
-        p-8
-        backdrop-blur-3xl
-        shadow-[0_35px_100px_var(--shadow-color)]
+        p-7
+        sm:p-8
       "
     >
-
-      <div className="absolute inset-0 bg-gradient-to-br from-[var(--accent-10)] via-transparent to-[var(--secondary)]/[0.03]" />
-
       <div className="relative">
         <Breadcrumbs />
         {children}
