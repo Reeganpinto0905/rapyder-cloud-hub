@@ -89,10 +89,10 @@ function Sidebar({ collapsed, onToggle }) {
 
             {!collapsed && (
               <div>
-                <h2 className="text-lg font-bold tracking-tight text-white">
+                <h2 className="text-lg font-bold tracking-tight text-[var(--text)]">
                   Rapyder
                 </h2>
-                <p className="mt-1 text-xs uppercase tracking-[0.28em] text-slate-400">
+                <p className="mt-1 text-xs uppercase tracking-[0.28em] text-[var(--text-muted)]">
                   Cloud Hub
                 </p>
               </div>
@@ -104,7 +104,7 @@ function Sidebar({ collapsed, onToggle }) {
         {!collapsed && (
           <div className="custom-scrollbar min-h-0 flex-1 overflow-y-auto pr-1">
             <div className="mb-3 px-2">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.35em] text-slate-500">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.35em] text-[var(--text-muted)]">
                 Cloud Providers
               </p>
             </div>
@@ -139,12 +139,12 @@ function Sidebar({ collapsed, onToggle }) {
                         <div className="absolute left-0 top-3 bottom-3 w-1 rounded-r-full bg-[var(--accent-400)]" />
                       )}
 
-                      <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-white/10 bg-white/5">
+                      <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-[var(--border)] bg-[var(--surface-elevated)]">
   <p.Icon className="h-7 w-7" />
 </div>
 
                       <div className="flex-1">
-                        <div className="font-semibold text-white">{p.name}</div>
+                        <div className="font-semibold text-[var(--text)]">{p.name}</div>
                         <div
   className="text-xs"
   style={{
@@ -160,33 +160,33 @@ function Sidebar({ collapsed, onToggle }) {
               ))}
             </nav>
 
-            <div className="my-8 h-px bg-gradient-to-r from-transparent via-white/10 to-transparent" />
+            <div className="my-8 h-px bg-gradient-to-r from-transparent via-[var(--border)] to-transparent" />
 
-            <div className="rounded-3xl border border-white/10 bg-gradient-to-br from-[var(--accent-15)] to-[var(--accent-10)] p-5 backdrop-blur-xl">
+            <div className="rounded-3xl border border-[var(--border)] bg-gradient-to-br from-[var(--accent-15)] to-[var(--accent-10)] p-5 backdrop-blur-xl">
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-xs uppercase tracking-[0.25em] text-slate-400">
+                  <p className="text-xs uppercase tracking-[0.25em] text-[var(--text-muted)]">
                     Platform
                   </p>
-                  <h3 className="mt-2 text-lg font-semibold text-white">
+                  <h3 className="mt-2 text-lg font-semibold text-[var(--text)]">
                     All Systems Operational
                   </h3>
                 </div>
-                <div className="h-3 w-3 rounded-full bg-emerald-400 shadow-lg shadow-emerald-400/60 animate-pulse" />
+                <div className="h-3 w-3 rounded-full bg-emerald-500 shadow-lg shadow-emerald-500/50 animate-pulse" />
               </div>
 
               <div className="mt-5 space-y-3">
                 <div className="flex items-center justify-between text-sm">
-                  <span className="text-slate-400">Feeds</span>
-                  <span className="font-medium text-white">Online</span>
+                  <span className="text-[var(--text-secondary)]">Feeds</span>
+                  <span className="font-medium text-[var(--text)]">Online</span>
                 </div>
                 <div className="flex items-center justify-between text-sm">
-                  <span className="text-slate-400">Refresh</span>
-                  <span className="font-medium text-white">Automatic</span>
+                  <span className="text-[var(--text-secondary)]">Refresh</span>
+                  <span className="font-medium text-[var(--text)]">Automatic</span>
                 </div>
                 <div className="flex items-center justify-between text-sm">
-                  <span className="text-slate-400">Providers</span>
-                  <span className="font-medium text-white">4 Active</span>
+                  <span className="text-[var(--text-secondary)]">Providers</span>
+                  <span className="font-medium text-[var(--text)]">4 Active</span>
                 </div>
               </div>
             </div>

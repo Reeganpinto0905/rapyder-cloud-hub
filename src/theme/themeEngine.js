@@ -56,20 +56,20 @@ export function isValidHex(value) {
 // of component files.
 
 export const DEFAULT_SEED = {
-  bg: '#050816',
-  surface: '#0d1326',
-  text: '#f8fafc',
-  primary: '#6366f1',
-  secondary: '#ec4899',
-  accent: '#22d3ee',
-  success: '#34d399',
-  warning: '#fbbf24',
-  danger: '#f43f5e',
-  info: '#38bdf8',
+  bg: '#f4f7fb',
+  surface: '#ffffff',
+  text: '#0f172a',
+  primary: '#2563eb',
+  secondary: '#0284c7',
+  accent: '#2563eb',
+  success: '#059669',
+  warning: '#d97706',
+  danger: '#dc2626',
+  info: '#0284c7',
   radius: 20,
-  glass: 0.72,
-  blur: 24,
-  shadowIntensity: 0.75,
+  glass: 0.45,
+  blur: 18,
+  shadowIntensity: 0.18,
 }
 
 export function generateThemeVars(seedInput) {

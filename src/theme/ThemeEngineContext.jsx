@@ -2,14 +2,14 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useState } 
 import { generateThemeVars, applyThemeVars, DEFAULT_SEED } from './themeEngine'
 import { THEME_PRESETS, getPresetByKey } from './presets'
 
-const STORAGE_KEY = 'rapyder-theme-engine'
+const STORAGE_KEY = 'rapyder-theme-engine-v2'
 const ThemeEngineContext = createContext(null)
 
 function loadStoredTheme() {
-  if (typeof window === 'undefined') return { presetKey: 'dark-enterprise', seed: DEFAULT_SEED }
+  if (typeof window === 'undefined') return { presetKey: 'light-enterprise', seed: DEFAULT_SEED }
   try {
     const raw = localStorage.getItem(STORAGE_KEY)
-    if (!raw) return { presetKey: 'dark-enterprise', seed: DEFAULT_SEED }
+    if (!raw) return { presetKey: 'light-enterprise', seed: DEFAULT_SEED }
     const parsed = JSON.parse(raw)
     if (parsed.presetKey && parsed.presetKey !== 'custom') {
       const preset = getPresetByKey(parsed.presetKey)
@@ -20,7 +20,7 @@ function loadStoredTheme() {
       seed: { ...DEFAULT_SEED, ...parsed.seed },
     }
   } catch {
-    return { presetKey: 'dark-enterprise', seed: DEFAULT_SEED }
+    return { presetKey: 'light-enterprise', seed: DEFAULT_SEED }
   }
 }
 

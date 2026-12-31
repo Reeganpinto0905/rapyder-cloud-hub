@@ -18,12 +18,12 @@ export const THEME_PRESETS = [
   {
     key: 'light-enterprise',
     name: 'Light Enterprise',
-    description: 'Clean bright corporate look',
+    description: 'Crisp white, slate & royal blue',
     seed: {
-      bg: '#f1f5f9', surface: '#ffffff', text: '#0f172a',
-      primary: '#2563eb', secondary: '#4f46e5', accent: '#2563eb',
+      bg: '#f4f7fb', surface: '#ffffff', text: '#0f172a',
+      primary: '#2563eb', secondary: '#0284c7', accent: '#2563eb',
       success: '#059669', warning: '#d97706', danger: '#dc2626', info: '#0284c7',
-      radius: 18, glass: 0.3, blur: 16, shadowIntensity: 0.3,
+      radius: 20, glass: 0.45, blur: 18, shadowIntensity: 0.18,
     },
   },
   {

@@ -7,60 +7,60 @@ html { font-size: 75%; }
 
 :root {
   font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  color: var(--text, #f8fafc);
-  background: var(--bg, #06111f);
-  color-scheme: dark;
+  color: var(--text, #0f172a);
+  background: var(--bg, #f4f7fb);
+  color-scheme: light;
 
   /* ===== Theme Engine tokens =====
-     These are the DEFAULT values (matching the "Dark Enterprise" preset).
+     These are the DEFAULT values (matching the "Light Enterprise" preset).
      At runtime, ThemeEngineProvider overwrites every one of these via
      document.documentElement.style.setProperty(...), based on either a
      brand preset (Azure, AWS, GitHub, Stripe, etc.) or the custom builder.
      Components should reference these variables — never hardcode hex
      colors — so the whole app re-themes instantly. See src/theme/. */
-  --bg: #050816;
-  --surface: #0d1326;
-  --surface-elevated: #161f3d;
-  --sidebar-bg: rgba(13, 19, 38, 0.62);
-  --header-bg: rgba(13, 19, 38, 0.56);
-  --footer-bg: rgba(13, 19, 38, 0.56);
+  --bg: #f4f7fb;
+  --surface: #ffffff;
+  --surface-elevated: #eef3fa;
+  --sidebar-bg: rgba(255, 255, 255, 0.78);
+  --header-bg: rgba(255, 255, 255, 0.76);
+  --footer-bg: rgba(255, 255, 255, 0.76);
 
-  --text: #f8fafc;
-  --text-secondary: #94a3b8;
+  --text: #0f172a;
+  --text-secondary: #475569;
   --text-muted: #64748b;
 
-  --primary: #6366f1;
-  --primary-hover: #818cf8;
-  --secondary: #ec4899;
-  --accent: #22d3ee;
-  --link: #22d3ee;
+  --primary: #2563eb;
+  --primary-hover: #1d4ed8;
+  --secondary: #0284c7;
+  --accent: #2563eb;
+  --link: #2563eb;
 
-  --success: #34d399;
-  --warning: #fbbf24;
-  --danger: #f43f5e;
-  --info: #38bdf8;
+  --success: #059669;
+  --warning: #d97706;
+  --danger: #dc2626;
+  --info: #0284c7;
 
-  --border: rgba(255, 255, 255, 0.11);
-  --border-hover: rgba(34, 211, 238, 0.4);
-  --border-focus: rgba(34, 211, 238, 0.65);
+  --border: rgba(15, 23, 42, 0.1);
+  --border-hover: rgba(37, 99, 235, 0.35);
+  --border-focus: rgba(37, 99, 235, 0.6);
 
-  --shadow-color: rgba(0, 0, 0, 0.5);
-  --glass: rgba(255, 255, 255, 0.08);
-  --glass-blur: 24px;
+  --shadow-color: rgba(15, 23, 42, 0.08);
+  --glass: rgba(255, 255, 255, 0.65);
+  --glass-blur: 18px;
   --radius: 20px;
-  --hover-bg: rgba(34, 211, 238, 0.08);
-  --active-bg: rgba(34, 211, 238, 0.14);
-  --selected-bg: rgba(34, 211, 238, 0.18);
+  --hover-bg: rgba(37, 99, 235, 0.07);
+  --active-bg: rgba(37, 99, 235, 0.12);
+  --selected-bg: rgba(37, 99, 235, 0.16);
 
   /* Backward-compatible accent aliases used by earlier-migrated components */
-  --accent-500: #22d3ee;
-  --accent-400: #67e8f9;
-  --accent-300: #a5f3fc;
-  --accent-10: rgba(34, 211, 238, 0.10);
-  --accent-15: rgba(34, 211, 238, 0.15);
-  --accent-20: rgba(34, 211, 238, 0.20);
-  --accent-30: rgba(34, 211, 238, 0.30);
-  --accent-40: rgba(34, 211, 238, 0.40);
+  --accent-500: #2563eb;
+  --accent-400: #3b82f6;
+  --accent-300: #1d4ed8;
+  --accent-10: rgba(37, 99, 235, 0.10);
+  --accent-15: rgba(37, 99, 235, 0.15);
+  --accent-20: rgba(37, 99, 235, 0.20);
+  --accent-30: rgba(37, 99, 235, 0.30);
+  --accent-40: rgba(37, 99, 235, 0.40);
 }
 
 /* Thin, accent-tinted scrollbar for scrollable panels like the sidebar */

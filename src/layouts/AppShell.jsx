@@ -140,9 +140,9 @@ function AppShell({ children }) {
           "
           >
             {collapsed ? (
-              <Menu className="h-5 w-5 text-slate-200" />
+              <Menu className="h-5 w-5 text-[var(--text)]" />
             ) : (
-              <ChevronLeft className="h-5 w-5 text-slate-200" />
+              <ChevronLeft className="h-5 w-5 text-[var(--text)]" />
             )}
           </button>
 
@@ -259,7 +259,7 @@ function AppShell({ children }) {
           Your Cloud Briefing
         </p>
 
-        <h1 className="mt-2 bg-gradient-to-r from-[var(--text)] via-[var(--accent-300)] to-[var(--primary)] bg-clip-text text-4xl font-bold tracking-tight text-transparent">
+        <h1 className="mt-2 bg-gradient-to-r from-[var(--text)] via-[var(--primary)] to-[var(--secondary)] bg-clip-text text-4xl font-bold tracking-tight text-transparent">
           Everything happening across your clouds
         </h1>
 
