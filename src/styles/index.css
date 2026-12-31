@@ -18,49 +18,49 @@ html { font-size: 75%; }
      brand preset (Azure, AWS, GitHub, Stripe, etc.) or the custom builder.
      Components should reference these variables — never hardcode hex
      colors — so the whole app re-themes instantly. See src/theme/. */
-  --bg: #06111f;
-  --surface: #0b1626;
-  --surface-elevated: #142238;
-  --sidebar-bg: rgba(11, 22, 38, 0.55);
-  --header-bg: rgba(11, 22, 38, 0.5);
-  --footer-bg: rgba(11, 22, 38, 0.5);
+  --bg: #050816;
+  --surface: #0d1326;
+  --surface-elevated: #161f3d;
+  --sidebar-bg: rgba(13, 19, 38, 0.62);
+  --header-bg: rgba(13, 19, 38, 0.56);
+  --footer-bg: rgba(13, 19, 38, 0.56);
 
   --text: #f8fafc;
   --text-secondary: #94a3b8;
   --text-muted: #64748b;
 
-  --primary: #0ea5e9;
-  --primary-hover: #38bdf8;
-  --secondary: #6366f1;
-  --accent: #0ea5e9;
-  --link: #0ea5e9;
+  --primary: #6366f1;
+  --primary-hover: #818cf8;
+  --secondary: #ec4899;
+  --accent: #22d3ee;
+  --link: #22d3ee;
 
-  --success: #10b981;
-  --warning: #f59e0b;
-  --danger: #ef4444;
+  --success: #34d399;
+  --warning: #fbbf24;
+  --danger: #f43f5e;
   --info: #38bdf8;
 
-  --border: rgba(255, 255, 255, 0.1);
-  --border-hover: rgba(14, 165, 233, 0.35);
-  --border-focus: rgba(14, 165, 233, 0.6);
+  --border: rgba(255, 255, 255, 0.11);
+  --border-hover: rgba(34, 211, 238, 0.4);
+  --border-focus: rgba(34, 211, 238, 0.65);
 
-  --shadow-color: rgba(0, 0, 0, 0.4);
+  --shadow-color: rgba(0, 0, 0, 0.5);
   --glass: rgba(255, 255, 255, 0.08);
   --glass-blur: 24px;
   --radius: 20px;
-  --hover-bg: rgba(14, 165, 233, 0.08);
-  --active-bg: rgba(14, 165, 233, 0.14);
-  --selected-bg: rgba(14, 165, 233, 0.18);
+  --hover-bg: rgba(34, 211, 238, 0.08);
+  --active-bg: rgba(34, 211, 238, 0.14);
+  --selected-bg: rgba(34, 211, 238, 0.18);
 
   /* Backward-compatible accent aliases used by earlier-migrated components */
-  --accent-500: #0ea5e9;
-  --accent-400: #38bdf8;
-  --accent-300: #7dd3fc;
-  --accent-10: rgba(14, 165, 233, 0.10);
-  --accent-15: rgba(14, 165, 233, 0.15);
-  --accent-20: rgba(14, 165, 233, 0.20);
-  --accent-30: rgba(14, 165, 233, 0.30);
-  --accent-40: rgba(14, 165, 233, 0.40);
+  --accent-500: #22d3ee;
+  --accent-400: #67e8f9;
+  --accent-300: #a5f3fc;
+  --accent-10: rgba(34, 211, 238, 0.10);
+  --accent-15: rgba(34, 211, 238, 0.15);
+  --accent-20: rgba(34, 211, 238, 0.20);
+  --accent-30: rgba(34, 211, 238, 0.30);
+  --accent-40: rgba(34, 211, 238, 0.40);
 }
 
 /* Thin, accent-tinted scrollbar for scrollable panels like the sidebar */

@@ -92,7 +92,7 @@ function HomePage() {
               <div className="inline-flex w-fit items-center rounded-full border border-[var(--accent-30)] bg-[var(--accent-10)] px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.32em] text-[var(--accent-300)]">
                 Daily Cloud Digest
               </div>
-              <h1 className="mt-6 max-w-4xl text-5xl font-bold leading-tight tracking-tight text-[var(--text)]">
+              <h1 className="mt-6 max-w-4xl bg-gradient-to-r from-[var(--text)] via-[var(--accent-300)] to-[var(--secondary)] bg-clip-text text-5xl font-bold leading-tight tracking-tight text-transparent">
                 Stay ahead of every cloud update
               </h1>
               <p className="mt-6 max-w-3xl text-lg leading-8 text-[var(--text-secondary)]">

@@ -89,9 +89,9 @@ function AppShell({ children }) {
 
     {/* Ambient Animated Background */}
 
-    <div className="pointer-events-none fixed inset-0 -z-20 bg-[radial-gradient(circle_at_top_left,var(--accent-20),transparent_32%),radial-gradient(circle_at_bottom_right,var(--accent-10),transparent_35%),linear-gradient(to_bottom,var(--bg),var(--bg))]" />
-    <div className="animate-float-orb pointer-events-none fixed -top-24 left-[12%] -z-20 h-96 w-96 rounded-full bg-[var(--accent-15)] blur-[140px]" />
-    <div className="animate-float-orb-reverse pointer-events-none fixed bottom-10 right-[8%] -z-20 h-[420px] w-[420px] rounded-full bg-[color-mix(in_srgb,var(--secondary)_14%,transparent)] blur-[150px]" />
+    <div className="pointer-events-none fixed inset-0 -z-20 bg-[radial-gradient(ellipse_at_top_left,var(--accent-20),transparent_42%),radial-gradient(ellipse_at_top_right,color-mix(in_srgb,var(--primary)_22%,transparent),transparent_40%),radial-gradient(ellipse_at_bottom_right,color-mix(in_srgb,var(--secondary)_18%,transparent),transparent_45%),linear-gradient(to_bottom,var(--bg),var(--bg))]" />
+    <div className="animate-float-orb pointer-events-none fixed -top-24 left-[10%] -z-20 h-[440px] w-[440px] rounded-full bg-[var(--accent-20)] blur-[145px]" />
+    <div className="animate-float-orb-reverse pointer-events-none fixed bottom-8 right-[6%] -z-20 h-[460px] w-[460px] rounded-full bg-[color-mix(in_srgb,var(--secondary)_20%,transparent)] blur-[155px]" />
 
     <div className="pointer-events-none fixed inset-0 -z-10 opacity-[0.04] bg-[linear-gradient(rgba(255,255,255,.12)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,.12)_1px,transparent_1px)] bg-[size:40px_40px]" />
 
@@ -259,7 +259,7 @@ function AppShell({ children }) {
           Your Cloud Briefing
         </p>
 
-        <h1 className="mt-2 text-4xl font-bold tracking-tight text-[var(--text)]">
+        <h1 className="mt-2 bg-gradient-to-r from-[var(--text)] via-[var(--accent-300)] to-[var(--primary)] bg-clip-text text-4xl font-bold tracking-tight text-transparent">
           Everything happening across your clouds
         </h1>
 

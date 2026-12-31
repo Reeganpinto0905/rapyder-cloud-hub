@@ -7,12 +7,12 @@ export const THEME_PRESETS = [
   {
     key: 'dark-enterprise',
     name: 'Dark Enterprise',
-    description: 'Rapyder Cloud Hub default look',
+    description: 'Obsidian, electric indigo & cyan aurora',
     seed: {
-      bg: '#06111f', surface: '#0b1626', text: '#f8fafc',
-      primary: '#0ea5e9', secondary: '#6366f1', accent: '#0ea5e9',
-      success: '#10b981', warning: '#f59e0b', danger: '#ef4444', info: '#38bdf8',
-      radius: 20, glass: 0.6, blur: 24, shadowIntensity: 0.7,
+      bg: '#050816', surface: '#0d1326', text: '#f8fafc',
+      primary: '#6366f1', secondary: '#ec4899', accent: '#22d3ee',
+      success: '#34d399', warning: '#fbbf24', danger: '#f43f5e', info: '#38bdf8',
+      radius: 20, glass: 0.72, blur: 24, shadowIntensity: 0.75,
     },
   },
   {

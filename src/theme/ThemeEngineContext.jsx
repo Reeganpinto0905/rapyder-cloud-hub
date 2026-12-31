@@ -11,6 +11,10 @@ function loadStoredTheme() {
     const raw = localStorage.getItem(STORAGE_KEY)
     if (!raw) return { presetKey: 'dark-enterprise', seed: DEFAULT_SEED }
     const parsed = JSON.parse(raw)
+    if (parsed.presetKey && parsed.presetKey !== 'custom') {
+      const preset = getPresetByKey(parsed.presetKey)
+      return { presetKey: preset.key, seed: preset.seed }
+    }
     return {
       presetKey: parsed.presetKey || 'custom',
       seed: { ...DEFAULT_SEED, ...parsed.seed },
