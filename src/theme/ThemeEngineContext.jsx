@@ -45,7 +45,7 @@ export function ThemeEngineProvider({ children }) {
   }, [])
 
   const resetToDefault = useCallback(() => {
-    setState({ presetKey: 'dark-enterprise', seed: DEFAULT_SEED })
+    setState({ presetKey: 'light-enterprise', seed: DEFAULT_SEED })
   }, [])
 
   const value = useMemo(

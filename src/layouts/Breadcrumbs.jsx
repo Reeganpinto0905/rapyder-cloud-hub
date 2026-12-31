@@ -76,24 +76,24 @@ function Breadcrumbs() {
   return (
     <nav
       aria-label="Breadcrumb"
-      className="mb-6 flex flex-wrap items-center gap-1.5 rounded-2xl border border-white/10 bg-white/[0.03] px-4 py-3 text-sm"
+      className="mb-6 flex flex-wrap items-center gap-1.5 rounded-2xl border border-[var(--border)] bg-[var(--surface-elevated)] px-4 py-3 text-sm"
     >
-      <Home className="h-3.5 w-3.5 text-slate-500" />
+      <Home className="h-3.5 w-3.5 text-[var(--text-muted)]" />
       {crumbs.map((crumb, index) => {
         const isLast = index === crumbs.length - 1
         return (
           <span key={`${crumb.label}-${index}`} className="flex items-center gap-1.5">
-            {index > 0 && <ChevronRight className="h-3.5 w-3.5 text-slate-600" />}
+            {index > 0 && <ChevronRight className="h-3.5 w-3.5 text-[var(--text-muted)]" />}
             {crumb.to && !isLast ? (
               <Link
                 to={crumb.to}
-                className="text-slate-400 transition hover:text-[var(--accent-300)]"
+                className="text-[var(--text-secondary)] transition hover:text-[var(--primary)]"
               >
                 {crumb.label}
               </Link>
             ) : (
               <span
-                className={isLast ? 'font-semibold text-[var(--accent-300)]' : 'text-slate-400'}
+                className={isLast ? 'font-semibold text-[var(--primary)]' : 'text-[var(--text-secondary)]'}
               >
                 {crumb.label}
               </span>

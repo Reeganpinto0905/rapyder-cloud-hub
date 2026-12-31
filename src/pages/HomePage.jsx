@@ -127,7 +127,11 @@ function HomePage() {
                 <Search className="pointer-events-none absolute left-5 top-1/2 h-5 w-5 -translate-y-1/2 text-[var(--text-muted)]" />
                 <InputText
                   value={query}
-                  onChange={(e) => setQuery(e.target.value)}
+                  onChange={(e) => {
+                    const val = e.target.value
+                    setQuery(val)
+                    if (!val.trim()) setSearchResults(null)
+                  }}
                   onKeyDown={(e) => e.key === 'Enter' && handleSearch()}
                   placeholder="Search topics, services, or clouds (e.g. Kubernetes, Bedrock, IAM)..."
                   className="w-full rounded-full border border-[var(--border)] bg-[var(--surface-elevated)] px-5 py-4 pl-14 pr-12 text-sm text-[var(--text)] placeholder:text-[var(--text-muted)] transition-all duration-200"

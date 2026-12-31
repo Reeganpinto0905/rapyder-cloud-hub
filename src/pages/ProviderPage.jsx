@@ -6,7 +6,8 @@ import { ProgressSpinner } from 'primereact/progressspinner'
 import { InputText } from 'primereact/inputtext'
 import { Button } from 'primereact/button'
 import { AWSIcon, AzureIcon, GCPIcon, OCIIcon } from '../utils/providerIcons'
-import { Search } from 'lucide-react'
+import { formatDate } from '../utils/date'
+import { Search, X } from 'lucide-react'
 import ArticleGrid from '../components/ArticleGrid'
 
 const PROVIDER_THEMES = {
@@ -51,6 +52,12 @@ function ProviderPage() {
   const [selectedStream, setSelectedStream] = useState(null)
   const [searchText, setSearchText] = useState('')
   const [query, setQuery] = useState('')
+
+  useEffect(() => {
+    setSelectedStream(null)
+    setSearchText('')
+    setQuery('')
+  }, [provider])
 
   useEffect(() => {
     let mounted = true
@@ -135,7 +142,9 @@ function ProviderPage() {
           <div className="rounded-3xl border border-[var(--border)] bg-[var(--glass)] px-8 py-6 backdrop-blur-xl">
             <div className="text-[var(--text-muted)] text-sm">Articles</div>
             <div className="text-2xl font-semibold text-[var(--text)]">{articles?.length ?? 0}</div>
-            <div className="text-xs text-[var(--text-muted)]">Last updated: —</div>
+            <div className="text-xs text-[var(--text-muted)]">
+              {articles?.[0]?.published_at ? `Updated ${formatDate(articles[0].published_at)}` : 'Up to date'}
+            </div>
           </div>
         </div>
 
@@ -144,11 +153,28 @@ function ProviderPage() {
             <Search className="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-[var(--text-muted)]" />
             <InputText
               value={searchText}
-              onChange={(e) => setSearchText(e.target.value)}
+              onChange={(e) => {
+                const val = e.target.value
+                setSearchText(val)
+                if (!val.trim()) setQuery('')
+              }}
               placeholder={`Search ${providerLabel}...`}
-              className="w-full rounded-2xl border border-[var(--border)] bg-[var(--surface-elevated)] px-4 py-3 pl-11 text-[var(--text)]"
+              className="w-full rounded-2xl border border-[var(--border)] bg-[var(--surface-elevated)] px-4 py-3 pl-11 pr-10 text-[var(--text)]"
               onKeyDown={(e) => e.key === 'Enter' && setQuery(searchText.trim())}
             />
+            {query && (
+              <button
+                type="button"
+                aria-label="Clear search"
+                onClick={() => {
+                  setSearchText('')
+                  setQuery('')
+                }}
+                className="absolute right-3 top-1/2 -translate-y-1/2 rounded-full p-1 text-[var(--text-muted)] hover:bg-[var(--glass)] hover:text-[var(--text)]"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            )}
           </div>
           <Button
             label="Search"
