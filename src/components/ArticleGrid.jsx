@@ -119,9 +119,10 @@ function ArticleGrid({ articles }) {
         return (
           <motion.div
             key={article.id}
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.4, delay: Math.min(index * 0.05, 0.4), ease: 'easeOut' }}
+            initial={{ opacity: 0, y: 20, scale: 0.98 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            transition={{ duration: 0.42, delay: Math.min(index * 0.045, 0.36), ease: [0.22, 1, 0.36, 1] }}
+            whileHover={{ y: -6 }}
             className={`
               group
               relative
@@ -135,16 +136,21 @@ function ArticleGrid({ articles }) {
               bg-gradient-to-br
               ${theme.gradient}
               bg-[var(--surface)]
+              glass-specular
               backdrop-blur-xl
-              transition-all
+              transition-colors
               duration-300
-              hover:-translate-y-2
               ${theme.glow}
             `}
           >
+            {/* Specular sheen sweep on hover */}
+            <div className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/[0.06] to-transparent transition-transform duration-700 ease-out group-hover:translate-x-full" />
+
             {/* Bookmark — floating corner button */}
-            <button
+            <motion.button
               type="button"
+              whileTap={{ scale: 0.84 }}
+              whileHover={{ scale: 1.12 }}
               aria-label={bookmarked ? 'Remove bookmark' : 'Bookmark'}
               onClick={() => toggleBookmark(article)}
               className={`
@@ -160,17 +166,16 @@ function ArticleGrid({ articles }) {
                 rounded-full
                 border
                 backdrop-blur-md
-                transition-all
+                transition-colors
                 duration-300
-                hover:scale-110
                 ${bookmarked
-                  ? 'border-[var(--accent-40)] bg-[var(--accent-20)] text-[var(--accent-300)]'
+                  ? 'border-[var(--accent-40)] bg-[var(--accent-20)] text-[var(--accent-300)] shadow-md shadow-[var(--accent-20)]'
                   : 'border-[var(--border)] bg-[var(--surface)]/70 text-[var(--text-muted)] hover:border-[var(--accent-40)] hover:bg-[var(--accent-20)] hover:text-[var(--accent-300)]'
                 }
               `}
             >
               <Bookmark className="h-4 w-4" fill={bookmarked ? 'currentColor' : 'none'} />
-            </button>
+            </motion.button>
 
             {image ? (
               <div className="relative overflow-hidden">

@@ -1,4 +1,5 @@
 import { Link, NavLink, useLocation } from 'react-router-dom'
+import { motion } from 'framer-motion'
 import { Sparkles, Menu, ChevronLeft, Sun, Moon, LayoutDashboard } from 'lucide-react'
 import { useState } from 'react'
 import Sidebar from './Sidebar'
@@ -81,19 +82,25 @@ function AppShell({ children }) {
 )
 
   return (
-  <div className="relative min-h-screen bg-[var(--bg)] text-[var(--text)]">
+  <div className="relative min-h-screen overflow-x-hidden bg-[var(--bg)] text-[var(--text)]">
 
-    {/* Background */}
+    {/* Ambient Animated Background */}
 
-    <div className="absolute inset-0 -z-20 bg-[radial-gradient(circle_at_top_left,var(--accent-20),transparent_30%),radial-gradient(circle_at_bottom_right,var(--accent-10),transparent_35%),linear-gradient(to_bottom,var(--bg),var(--bg))]" />
+    <div className="pointer-events-none fixed inset-0 -z-20 bg-[radial-gradient(circle_at_top_left,var(--accent-20),transparent_32%),radial-gradient(circle_at_bottom_right,var(--accent-10),transparent_35%),linear-gradient(to_bottom,var(--bg),var(--bg))]" />
+    <div className="animate-float-orb pointer-events-none fixed -top-24 left-[12%] -z-20 h-96 w-96 rounded-full bg-[var(--accent-15)] blur-[140px]" />
+    <div className="animate-float-orb-reverse pointer-events-none fixed bottom-10 right-[8%] -z-20 h-[420px] w-[420px] rounded-full bg-[color-mix(in_srgb,var(--secondary)_14%,transparent)] blur-[150px]" />
 
-    <div className="absolute inset-0 -z-10 opacity-[0.04] bg-[linear-gradient(rgba(255,255,255,.12)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,.12)_1px,transparent_1px)] bg-[size:40px_40px]" />
+    <div className="pointer-events-none fixed inset-0 -z-10 opacity-[0.04] bg-[linear-gradient(rgba(255,255,255,.12)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,.12)_1px,transparent_1px)] bg-[size:40px_40px]" />
 
     {/* HEADER */}
 
     <header className="sticky top-0 z-50 px-6 pt-5">
-      <div
+      <motion.div
+        initial={{ opacity: 0, y: -12 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
         className="
+        glass-specular
         mx-auto
         flex
         max-w-[1700px]
@@ -106,7 +113,6 @@ function AppShell({ children }) {
         px-7
         py-4
         backdrop-blur-2xl
-        shadow-[0_20px_80px_var(--shadow-color)]
       "
       >
         <div className="flex items-center gap-5">
@@ -173,7 +179,7 @@ function AppShell({ children }) {
         </div>
 
         {end}
-      </div>
+      </motion.div>
     </header>
 
     {/* BODY */}
@@ -225,8 +231,12 @@ function AppShell({ children }) {
 
     {/* Floating Header */}
 
-    <div
+    <motion.div
+      initial={{ opacity: 0, y: 14 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
       className="
+        glass-specular
         mb-8
         flex
         items-center
@@ -264,8 +274,12 @@ function AppShell({ children }) {
             Status
           </p>
 
-          <p className="mt-1 font-semibold text-emerald-400">
-            ● Live
+          <p className="mt-1 flex items-center gap-2 font-semibold text-emerald-400">
+            <span className="relative flex h-2.5 w-2.5">
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
+              <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-emerald-400" />
+            </span>
+            Live
           </p>
         </div>
 
@@ -281,7 +295,7 @@ function AppShell({ children }) {
 
       </div>
 
-    </div>
+    </motion.div>
 
     {/* Content */}
 

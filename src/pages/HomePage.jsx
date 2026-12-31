@@ -1,9 +1,9 @@
 import { useMemo, useState } from 'react'
+import { motion } from 'framer-motion'
 import { Button } from 'primereact/button'
 import { InputText } from 'primereact/inputtext'
 import { Card } from 'primereact/card'
-import { ProgressSpinner } from 'primereact/progressspinner'
-import { RefreshCw, Search, Globe2, Cpu, Truck, ShieldCheck, HardDrive, ArrowRight } from 'lucide-react'
+import { RefreshCw, Search, Globe2, Cpu, Truck, ShieldCheck, HardDrive, ArrowRight, X } from 'lucide-react'
 import { fetchProviders, fetchArticles, refreshFeeds, searchArticles } from '../lib/api'
 import { useAsync } from '../hooks/useAsync'
 import ArticleGrid from '../components/ArticleGrid'
@@ -80,7 +80,12 @@ function HomePage() {
   return (
     <div className="space-y-8">
       <div className="grid gap-6 lg:grid-cols-[1.7fr_1fr]">
-        <Card className="rounded-[var(--radius)] bg-[var(--surface)]/95 border border-[var(--border)] shadow-[0_24px_48px_var(--shadow-color)] p-8">
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+        >
+        <Card className="glass-specular h-full rounded-[var(--radius)] bg-[var(--surface)]/95 border border-[var(--border)] p-8">
           <div className="flex flex-col gap-7">
             <div className="max-w-2xl">
               <div className="inline-flex w-fit items-center rounded-full border border-[var(--accent-30)] bg-[var(--accent-10)] px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.32em] text-[var(--accent-300)]">
@@ -94,8 +99,12 @@ function HomePage() {
                 bookmark, and review stories through one premium portal.
               </p>
               <div className="mt-8 flex flex-wrap gap-3">
-                <div className="rounded-full border border-[color-mix(in_srgb,var(--success)_25%,transparent)] bg-[color-mix(in_srgb,var(--success)_12%,transparent)] px-4 py-2 text-sm font-medium text-[var(--success)]">
-                  ● Live RSS Monitoring
+                <div className="inline-flex items-center gap-2 rounded-full border border-[color-mix(in_srgb,var(--success)_25%,transparent)] bg-[color-mix(in_srgb,var(--success)_12%,transparent)] px-4 py-2 text-sm font-medium text-[var(--success)]">
+                  <span className="relative flex h-2 w-2">
+                    <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[var(--success)] opacity-75" />
+                    <span className="relative inline-flex h-2 w-2 rounded-full bg-[var(--success)]" />
+                  </span>
+                  Live RSS Monitoring
                 </div>
 
                 <div className="rounded-full border border-[var(--accent-30)] bg-[var(--accent-10)] px-4 py-2 text-sm font-medium text-[var(--accent-300)]">
@@ -114,34 +123,57 @@ function HomePage() {
                 <InputText
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
+                  onKeyDown={(e) => e.key === 'Enter' && handleSearch()}
                   placeholder="Search knowledge across all providers"
-                  className="w-full rounded-full border border-[var(--border)] bg-[var(--surface-elevated)] px-5 py-4 pl-14 text-sm text-[var(--text)] placeholder:text-[var(--text-muted)]"
+                  className="w-full rounded-full border border-[var(--border)] bg-[var(--surface-elevated)] px-5 py-4 pl-14 pr-12 text-sm text-[var(--text)] placeholder:text-[var(--text-muted)] transition-all duration-200"
                 />
+                {searchResults && (
+                  <button
+                    type="button"
+                    aria-label="Clear search"
+                    onClick={() => {
+                      setQuery('')
+                      setSearchResults(null)
+                    }}
+                    className="absolute right-4 top-1/2 -translate-y-1/2 rounded-full p-1 text-[var(--text-muted)] hover:bg-[var(--glass)] hover:text-[var(--text)]"
+                  >
+                    <X className="h-4 w-4" />
+                  </button>
+                )}
               </div>
               <Button
                 label="Search"
                 icon={<Search className="h-4 w-4" />}
                 onClick={handleSearch}
                 loading={isSearching}
-                className="h-14 rounded-full bg-[var(--primary)] px-6 text-base font-semibold text-white hover:bg-[var(--primary-hover)]"
+                className="h-14 rounded-full bg-[var(--primary)] px-6 text-base font-semibold text-white transition-transform duration-200 hover:scale-[1.02] hover:bg-[var(--primary-hover)]"
               />
             </div>
 
             <div className="grid gap-4 sm:grid-cols-3">
-              <div className="rounded-[calc(var(--radius)_-_4px)] border border-[var(--border)] bg-[var(--surface-elevated)] p-6 text-[var(--text)] shadow-sm">
+              <motion.div
+                whileHover={{ y: -3 }}
+                className="rounded-[calc(var(--radius)_-_4px)] border border-[var(--border)] bg-[var(--surface-elevated)] p-6 text-[var(--text)] shadow-sm transition-colors hover:border-[var(--border-hover)]"
+              >
                 <div className="text-sm uppercase tracking-[0.24em] text-[var(--text-muted)]">Providers</div>
                 <div className="mt-4 text-4xl font-bold">{providers?.length ?? '—'}</div>
-              </div>
-              <div className="rounded-[calc(var(--radius)_-_4px)] border border-[var(--border)] bg-[var(--surface-elevated)] p-6 text-[var(--text)] shadow-sm">
+              </motion.div>
+              <motion.div
+                whileHover={{ y: -3 }}
+                className="rounded-[calc(var(--radius)_-_4px)] border border-[var(--border)] bg-[var(--surface-elevated)] p-6 text-[var(--text)] shadow-sm transition-colors hover:border-[var(--border-hover)]"
+              >
                 <div className="text-sm uppercase tracking-[0.24em] text-[var(--text-muted)]">Streams</div>
                 <div className="mt-4 text-4xl font-bold">
                   {providers?.reduce((sum, pv) => sum + pv.streams.length, 0) ?? '—'}
                 </div>
-              </div>
-              <div className="rounded-[calc(var(--radius)_-_4px)] border border-[var(--border)] bg-[var(--surface-elevated)] p-6 text-[var(--text)] shadow-sm">
+              </motion.div>
+              <motion.div
+                whileHover={{ y: -3 }}
+                className="rounded-[calc(var(--radius)_-_4px)] border border-[var(--border)] bg-[var(--surface-elevated)] p-6 text-[var(--text)] shadow-sm transition-colors hover:border-[var(--border-hover)]"
+              >
                 <div className="text-sm uppercase tracking-[0.24em] text-[var(--text-muted)]">Top stories</div>
                 <div className="mt-4 text-4xl font-bold">{featuredArticles?.length ?? '—'}</div>
-              </div>
+              </motion.div>
             </div>
 
             <div className="flex flex-wrap gap-2">
@@ -156,8 +188,14 @@ function HomePage() {
             </div>
           </div>
         </Card>
+        </motion.div>
 
-        <Card className="relative overflow-hidden rounded-[var(--radius)] border border-[var(--border)] bg-[var(--surface)] p-10 shadow-[0_30px_80px_var(--shadow-color)]">
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.45, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
+        >
+        <Card className="glass-specular relative h-full overflow-hidden rounded-[var(--radius)] border border-[var(--border)] bg-[var(--surface)] p-10">
           <div className="space-y-6">
             <div className="absolute -top-24 -right-20 h-72 w-72 rounded-full bg-[var(--accent-20)] blur-[120px]" />
             <div className="absolute -bottom-24 -left-20 h-72 w-72 rounded-full bg-[color-mix(in_srgb,var(--secondary)_10%,transparent)] blur-[120px]" />
@@ -199,6 +237,7 @@ function HomePage() {
             </div>
           </div>
         </Card>
+        </motion.div>
       </div>
 
       <section className="space-y-6">
@@ -285,8 +324,24 @@ function HomePage() {
         </div>
 
         {loadingArticles || loadingProviders ? (
-          <div className="flex items-center justify-center rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-12">
-            <ProgressSpinner />
+          <div className="grid gap-6 lg:grid-cols-3">
+            {Array.from({ length: 6 }).map((_, idx) => (
+              <div
+                key={idx}
+                className="skeleton-shimmer flex h-72 flex-col justify-between rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-6"
+              >
+                <div className="space-y-4">
+                  <div className="flex items-center gap-3">
+                    <div className="h-9 w-9 rounded-xl bg-[var(--surface-elevated)]" />
+                    <div className="h-5 w-20 rounded-full bg-[var(--surface-elevated)]" />
+                  </div>
+                  <div className="h-5 w-4/5 rounded-lg bg-[var(--surface-elevated)]" />
+                  <div className="h-4 w-full rounded-lg bg-[var(--surface-elevated)]" />
+                  <div className="h-4 w-2/3 rounded-lg bg-[var(--surface-elevated)]" />
+                </div>
+                <div className="h-11 w-full rounded-xl bg-[var(--surface-elevated)]" />
+              </div>
+            ))}
           </div>
         ) : articlesError ? (
           <div className="rounded-3xl border border-[color-mix(in_srgb,var(--danger)_50%,transparent)] bg-[var(--surface)] p-8 text-[var(--danger)]">
