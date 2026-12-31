@@ -5,11 +5,13 @@ import { useState } from 'react'
 import Sidebar from './Sidebar'
 import Breadcrumbs from './Breadcrumbs'
 import ThemeCustomizer from '../components/ThemeCustomizer'
-import { useTheme } from '../hooks/useTheme'
+import { useThemeEngine } from '../theme/ThemeEngineContext'
 
 function AppShell({ children }) {
   const [collapsed, setCollapsed] = useState(false)
-  const { theme, toggleTheme } = useTheme()
+  const { presetKey, selectPreset } = useThemeEngine()
+  const isLight = presetKey === 'light-enterprise'
+  const toggleTheme = () => selectPreset(isLight ? 'dark-enterprise' : 'light-enterprise')
   const location = useLocation()
   const isHome = location.pathname === '/'
 
@@ -32,7 +34,7 @@ function AppShell({ children }) {
       </h1>
 
       <p className="text-xs font-medium uppercase tracking-[0.35em] text-[var(--text-muted)]">
-        Enterprise Cloud Intelligence
+        Multi-Cloud Reading Hub
       </p>
     </div>
   </Link>
@@ -47,11 +49,11 @@ function AppShell({ children }) {
 
       <div>
         <div className="text-sm font-semibold text-[var(--text)]">
-          Cloud Intelligence
+          Live Feed
         </div>
 
         <div className="text-xs text-[var(--text-muted)]">
-          Live RSS Monitoring
+          4 Clouds Tracked
         </div>
       </div>
     </div>
@@ -70,9 +72,10 @@ function AppShell({ children }) {
       hover:border-[var(--accent-40)]
       hover:bg-[var(--accent-10)]
       "
-      aria-label="Toggle Theme"
+      aria-label="Toggle Light/Dark Theme"
+      title={isLight ? 'Switch to Dark Mode' : 'Switch to Light Mode'}
     >
-      {theme === "dark" ? (
+      {!isLight ? (
         <Sun className="h-5 w-5 text-yellow-300" />
       ) : (
         <Moon className="h-5 w-5 text-slate-700" />
@@ -253,16 +256,16 @@ function AppShell({ children }) {
       <div>
 
         <p className="text-sm uppercase tracking-[0.35em] text-[var(--text-muted)]">
-          Enterprise Dashboard
+          Your Cloud Briefing
         </p>
 
         <h1 className="mt-2 text-4xl font-bold tracking-tight text-[var(--text)]">
-          Cloud Intelligence Platform
+          Everything happening across your clouds
         </h1>
 
         <p className="mt-2 max-w-3xl text-[var(--text-secondary)]">
-          Centralized monitoring of AWS, Azure, Google Cloud and Oracle
-          Cloud knowledge streams with enterprise-grade analytics.
+          Follow engineering blogs, product launches, and security updates from
+          AWS, Azure, Google Cloud, and Oracle Cloud in one calm workspace.
         </p>
 
       </div>

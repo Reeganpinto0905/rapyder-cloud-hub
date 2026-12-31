@@ -3,7 +3,7 @@ import { motion } from 'framer-motion'
 import { Button } from 'primereact/button'
 import { InputText } from 'primereact/inputtext'
 import { Card } from 'primereact/card'
-import { RefreshCw, Search, Globe2, Cpu, Truck, ShieldCheck, HardDrive, ArrowRight, X } from 'lucide-react'
+import { RefreshCw, Search, Globe2, Cpu, Cloud, ShieldCheck, Database, ArrowRight, X, Bookmark } from 'lucide-react'
 import { fetchProviders, fetchArticles, refreshFeeds, searchArticles } from '../lib/api'
 import { useAsync } from '../hooks/useAsync'
 import ArticleGrid from '../components/ArticleGrid'
@@ -20,10 +20,11 @@ const STREAM_LABELS = {
 
 const STREAM_ICONS = {
   all: Globe2,
-  'AI & Machine Learning': Cpu,
-  Migration: Truck,
-  Security: ShieldCheck,
-  Storage: HardDrive,
+  ai: Cpu,
+  cloud: Cloud,
+  security: ShieldCheck,
+  data: Database,
+  web: Globe2,
 }
 
 function HomePage() {
@@ -89,14 +90,14 @@ function HomePage() {
           <div className="flex flex-col gap-7">
             <div className="max-w-2xl">
               <div className="inline-flex w-fit items-center rounded-full border border-[var(--accent-30)] bg-[var(--accent-10)] px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.32em] text-[var(--accent-300)]">
-                Enterprise Cloud Platform
+                Daily Cloud Digest
               </div>
               <h1 className="mt-6 max-w-4xl text-5xl font-bold leading-tight tracking-tight text-[var(--text)]">
-                Enterprise RSS intelligence
+                Stay ahead of every cloud update
               </h1>
               <p className="mt-6 max-w-3xl text-lg leading-8 text-[var(--text-secondary)]">
-                Monitor curated tech, cloud, and product feeds from trusted publishers. Discover,
-                bookmark, and review stories through one premium portal.
+                Discover practical engineering guides, architecture patterns, and product
+                releases from trusted cloud teams — all in one place.
               </p>
               <div className="mt-8 flex flex-wrap gap-3">
                 <div className="inline-flex items-center gap-2 rounded-full border border-[color-mix(in_srgb,var(--success)_25%,transparent)] bg-[color-mix(in_srgb,var(--success)_12%,transparent)] px-4 py-2 text-sm font-medium text-[var(--success)]">
@@ -104,16 +105,20 @@ function HomePage() {
                     <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[var(--success)] opacity-75" />
                     <span className="relative inline-flex h-2 w-2 rounded-full bg-[var(--success)]" />
                   </span>
-                  Live RSS Monitoring
+                  Freshly Curated
                 </div>
 
                 <div className="rounded-full border border-[var(--accent-30)] bg-[var(--accent-10)] px-4 py-2 text-sm font-medium text-[var(--accent-300)]">
                   AWS • Azure • GCP • OCI
                 </div>
 
-                <div className="rounded-full border border-[color-mix(in_srgb,var(--secondary)_25%,transparent)] bg-[color-mix(in_srgb,var(--secondary)_12%,transparent)] px-4 py-2 text-sm font-medium text-[var(--secondary)]">
-                  Enterprise Knowledge Portal
-                </div>
+                <Link
+                  to="/bookmarks"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-[color-mix(in_srgb,var(--secondary)_25%,transparent)] bg-[color-mix(in_srgb,var(--secondary)_12%,transparent)] px-4 py-2 text-sm font-medium text-[var(--secondary)] transition-all hover:brightness-110"
+                >
+                  <Bookmark className="h-3.5 w-3.5" />
+                  Saved Stories
+                </Link>
               </div>
             </div>
 
@@ -124,7 +129,7 @@ function HomePage() {
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
                   onKeyDown={(e) => e.key === 'Enter' && handleSearch()}
-                  placeholder="Search knowledge across all providers"
+                  placeholder="Search topics, services, or clouds (e.g. Kubernetes, Bedrock, IAM)..."
                   className="w-full rounded-full border border-[var(--border)] bg-[var(--surface-elevated)] px-5 py-4 pl-14 pr-12 text-sm text-[var(--text)] placeholder:text-[var(--text-muted)] transition-all duration-200"
                 />
                 {searchResults && (
@@ -202,14 +207,14 @@ function HomePage() {
             <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,.03)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,.03)_1px,transparent_1px)] bg-[size:32px_32px] opacity-20" />
 
             <div className="relative flex flex-col gap-8">
-              <div className="text-sm uppercase tracking-[0.24em] text-[var(--text-muted)]">Quick actions</div>
+              <div className="text-sm uppercase tracking-[0.24em] text-[var(--text-muted)]">Feed Controls</div>
               <div className="flex items-center justify-between gap-4">
                 <div>
-                  <div className="text-2xl font-semibold text-[var(--text)]">Refresh feeds</div>
-                  <div className="text-[var(--text-secondary)]">Pull the latest articles into your hub.</div>
+                  <div className="text-2xl font-semibold text-[var(--text)]">Sync latest stories</div>
+                  <div className="text-[var(--text-secondary)]">Check for newly published cloud posts and updates.</div>
                 </div>
                 <Button
-                  label="Refresh"
+                  label="Sync"
                   icon={<RefreshCw className="h-4 w-4" />}
                   onClick={handleRefresh}
                   loading={isSearching}
@@ -233,7 +238,7 @@ function HomePage() {
               </div>
             </div>
             <div className="relative rounded-[calc(var(--radius)_-_4px)] bg-[var(--surface-elevated)] p-6 text-[var(--text-secondary)] shadow-sm">
-              Refresh to pull the latest RSS updates into memory and discover new stories.
+              Tip: Pick a topic below to filter across all four clouds, or search above to jump straight to any service.
             </div>
           </div>
         </Card>
@@ -248,8 +253,8 @@ function HomePage() {
             </div>
 
             <div>
-              <h2 className="text-2xl font-bold text-[var(--text)]">Explore Technology Streams</h2>
-              <p className="text-[var(--text-secondary)]">Browse official cloud knowledge grouped by technology.</p>
+              <h2 className="text-2xl font-bold text-[var(--text)]">Browse by Topic</h2>
+              <p className="text-[var(--text-secondary)]">Jump into what matters most to your team right now.</p>
             </div>
           </div>
 
@@ -316,11 +321,29 @@ function HomePage() {
       </section>
 
       <section className="space-y-4">
-        <div className="flex items-center justify-between gap-4">
+        <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
-            <h2 className="text-xl font-semibold text-[var(--text)]">Featured stories</h2>
-            <div className="text-[var(--text-secondary)]">Curated from active cloud knowledge feeds.</div>
+            <h2 className="text-xl font-semibold text-[var(--text)]">
+              {searchResults ? `Search results (${searchResults.length})` : 'Latest from the Cloud'}
+            </h2>
+            <div className="text-[var(--text-secondary)]">
+              {searchResults
+                ? `Showing matches for "${query}"`
+                : 'Hand-picked engineering posts, releases, and security advisories.'}
+            </div>
           </div>
+          {searchResults && (
+            <button
+              type="button"
+              onClick={() => {
+                setQuery('')
+                setSearchResults(null)
+              }}
+              className="rounded-full border border-[var(--border)] bg-[var(--glass)] px-4 py-2 text-xs font-semibold text-[var(--text-secondary)] transition hover:border-[var(--accent-40)] hover:text-[var(--text)]"
+            >
+              Clear search
+            </button>
+          )}
         </div>
 
         {loadingArticles || loadingProviders ? (

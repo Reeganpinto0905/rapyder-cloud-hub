@@ -70,22 +70,22 @@ function TechnologyPage() {
 
   return (
     <div className="space-y-8">
-      <div className="flex flex-col gap-4 rounded-[28px] border border-white/10 bg-white/[0.04] p-6 backdrop-blur-3xl md:flex-row md:items-center md:justify-between">
+      <div className="glass-specular flex flex-col gap-4 rounded-[28px] border border-[var(--border)] bg-[var(--glass)] p-6 backdrop-blur-3xl md:flex-row md:items-center md:justify-between">
         <div>
-          <h1 className="text-3xl font-bold text-white">
-            {stream === 'all' ? 'All technology streams' : streamTitle}
+          <h1 className="text-3xl font-bold text-[var(--text)]">
+            {stream === 'all' ? 'All Cloud Topics' : streamTitle}
           </h1>
-          <p className="mt-2 max-w-2xl text-sm text-slate-400">
+          <p className="mt-2 max-w-2xl text-sm text-[var(--text-secondary)]">
             {stream === 'all'
-              ? 'Latest articles from all provider streams, newest first.'
-              : `Curated articles across providers for the ${streamTitle} stream, newest first.`}
+              ? 'Latest articles from every cloud provider, newest first.'
+              : `Curated articles across providers for ${streamTitle}, newest first.`}
           </p>
           {!loading && !error && articles.length ? (
             <div className="mt-4 flex flex-wrap gap-2">
               {Object.entries(providerCounts).map(([providerId, count]) => (
                 <span
                   key={providerId}
-                  className="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs font-medium text-slate-300"
+                  className="rounded-full border border-[var(--border)] bg-[var(--glass)] px-3 py-1 text-xs font-medium text-[var(--text-secondary)]"
                 >
                   {providerId}: {count}
                 </span>
